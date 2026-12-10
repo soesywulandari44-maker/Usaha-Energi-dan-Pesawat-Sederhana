@@ -1,0 +1,3402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Maya IPA Kelas 8 · Usaha, Energi &amp; Pesawat Sederhana — SMPN 10 Jember</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    :root {
+      --bg-canvas: #F5F7FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF2F8;
+      --border-hairline: #D8E1EE;
+      --border-bevel: #C5D2E3;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-blue: #0284C7;
+      --accent-blue-dark: #0369A1;
+      --accent-amber: #EA580C;
+      --accent-amber-dark: #C2410C;
+      --accent-emerald: #059669;
+      --accent-emerald-dark: #047857;
+      --accent-red: #DC2626;
+      --accent-gold: #D97706;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Plus Jakarta Sans', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Focus rings for keyboard accessibility */
+    :focus-visible {
+      outline: 3px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    /* Top Bar (3 zones, <= 15% mobile height) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+      border-radius: 99px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s ease;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Tactile 3D-inspired surface & buttons */
+    .card-3d {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 0 var(--border-bevel);
+      padding: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue-dark);
+      box-shadow: 0 4px 0 var(--accent-blue-dark);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0376B3;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 2px 0 var(--accent-blue-dark);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+      border-color: var(--accent-emerald-dark);
+      box-shadow: 0 4px 0 var(--accent-emerald-dark);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: #04825B;
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #FFFFFF;
+      border-color: var(--accent-amber-dark);
+      box-shadow: 0 4px 0 var(--accent-amber-dark);
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #D44D0A;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+      box-shadow: 0 3px 0 var(--border-bevel);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background: #FEF2F2;
+      color: var(--accent-red);
+      border-color: #FECACA;
+      box-shadow: 0 3px 0 #FCA5A5;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.8125rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Main Container */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Stepper Mission Map */
+    .stepper-wrap {
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: max-content;
+    }
+
+    .step-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .step-btn.active {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue-dark);
+      box-shadow: 0 3px 0 var(--accent-blue-dark);
+    }
+
+    .step-btn.done:not(.active) {
+      background: #ECFDF5;
+      color: var(--accent-emerald-dark);
+      border-color: #A7F3D0;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .step-btn.active .step-num {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .step-btn.done:not(.active) .step-num {
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+    }
+
+    /* Mascot Strip */
+    .mascot-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 1.5px solid #BFDBFE;
+      box-shadow: 0 4px 0 #BFDBFE;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .mascot-avatar {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 2.5px solid var(--accent-blue);
+      box-shadow: 0 3px 0 #93C5FD;
+      background: #DBEAFE;
+    }
+
+    .mascot-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .mascot-name {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--accent-blue-dark);
+      margin: 0 0 2px;
+    }
+
+    .mascot-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    /* Typography & Layout */
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-lab {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
+
+    /* Form Controls (no <form> tag used) */
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-hairline);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .textarea-ctrl {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Custom Range Sliders */
+    .slider-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .slider-name {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+    }
+
+    .slider-val {
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--accent-blue-dark);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 30px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--accent-blue-dark);
+      box-shadow: 0 2px 0 var(--border-bevel);
+    }
+
+    /* Choice buttons */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 0 var(--border-bevel);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .choice-item:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .choice-item.selected {
+      background: #EFF6FF;
+      border-color: var(--accent-blue);
+      box-shadow: 0 2px 0 var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .choice-item.correct {
+      background: #ECFDF5;
+      border-color: var(--accent-emerald);
+      color: #065F46;
+    }
+
+    .choice-item.wrong {
+      background: #FEF2F2;
+      border-color: var(--accent-red);
+      color: #991B1B;
+    }
+
+    .choice-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+
+    .choice-item.selected .choice-letter {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    /* Callout boxes (hairline border, no thick left stripe) */
+    .info-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .info-box.warning {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #78350F;
+    }
+
+    .info-box.success {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+
+    .info-box.error {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #991B1B;
+    }
+
+    /* Canvas Stage */
+    .canvas-stage {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    canvas.lab-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 70%, #E2E8F0 100%);
+    }
+
+    /* Metric Strip */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .metric-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .metric-value {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 620px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .data-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .row-flash {
+      animation: rowHighlight 0.8s ease;
+    }
+
+    @keyframes rowHighlight {
+      0% { background-color: #D1FAE5; }
+      100% { background-color: transparent; }
+    }
+
+    /* Matching Activity */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .match-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .match-card {
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Badges Grid */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .badge-card {
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #FFFFFF;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+
+    .badge-card.unlocked {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+      border-color: #FCD34D;
+      box-shadow: 0 3px 0 #FDE68A;
+    }
+
+    .badge-card.locked {
+      opacity: 0.55;
+      background: var(--bg-subtle);
+    }
+
+    /* Footer nav inside stage */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--border-hairline);
+    }
+
+    /* Validation banner */
+    .validation-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      color: #991B1B;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-hairline);
+      box-shadow: 0 8px 0 var(--border-bevel);
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+    }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-progress {
+        display: none;
+      }
+      .card-3d {
+        padding: 16px;
+      }
+      .mascot-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- TOP BAR (3 ZONES: Brand | Progress | Accessibility & Reset) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">Bengkel IPA · SMPN 10 Jember</div>
+
+      <div class="topbar-progress" aria-label="Progres misi belajar">
+        <div class="progress-track">
+          <div id="globalProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <span id="globalProgressText" class="tabular-nums" style="font-size:0.8125rem;font-weight:800;color:var(--text-secondary);">0/8 Misi</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnFontDec" class="btn btn-secondary btn-sm" aria-label="Perkecil ukuran huruf" title="Perkecil Huruf">A-</button>
+        <button type="button" id="btnFontInc" class="btn btn-secondary btn-sm" aria-label="Perbesar ukuran huruf" title="Perbesar Huruf">A+</button>
+        <button type="button" id="btnAudioToggle" class="btn btn-secondary btn-sm" aria-pressed="false">Suara: Aktif</button>
+        <button type="button" id="btnOpenReset" class="btn btn-danger btn-sm">Mulai Ulang</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- STATUS SUMMARY LINE (Unboxed clean metadata per design guidelines) -->
+    <div class="meta-line" id="studentSummaryBar">
+      <span>Kelas 8 · Fase D Kurikulum Merdeka</span>
+      <span aria-hidden="true">·</span>
+      <span id="metaStudentName">Siswa: Belum diisi</span>
+      <span aria-hidden="true">·</span>
+      <span id="metaPoints" class="tabular-nums">Poin: 0</span>
+      <span aria-hidden="true">·</span>
+      <span id="metaStars" class="tabular-nums">Bintang: 0</span>
+    </div>
+
+    <!-- STEPPER / PETA MISI -->
+    <nav class="stepper-wrap" aria-label="Peta Tahapan Misi">
+      <div id="missionStepper" class="stepper"></div>
+    </nav>
+
+    <audio id="bgMusic" src="/assets/aistudio/Shakira_-_Waka_Waka__This_Time_For_Africa___Karaoke_Version__7e7bf3c1.mp3" loop preload="auto"></audio>
+
+    <!-- MASCOT GUIDE -->
+    <section class="mascot-bar" aria-live="polite">
+      <div class="mascot-avatar">
+        <img
+          src="/assets/aistudio/Gemini_Generated_Image_kqvz4dkqvz4dkqvz_d992aec2.jfif"
+          alt="Umoy Soesy, Ahli Mekanik SMP Negeri 10 Jember"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#0369A1;" aria-hidden="true">US</div>
+      </div>
+      <div>
+        <p class="mascot-name" id="mascotSpeaker">Umoy Soesy · Ahli Mekanik Bengkel Karya Jember</p>
+        <p class="mascot-text" id="mascotMessage">Selamat datang di Bengkel Sains SMP Negeri 10 Jember! Isi identitasmu dulu supaya kita bisa mulai misi hari ini.</p>
+      </div>
+    </section>
+
+    <!-- MAIN STAGE CONTENT CONTAINER -->
+    <section id="stageContainer" class="card-3d" aria-live="polite"></section>
+  </main>
+
+  <!-- MODAL KONFIRMASI MULAI ULANG -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h2 id="resetModalTitle" style="font-size:1.25rem;font-weight:800;margin-bottom:8px;">Mulai Ulang LKPD?</h2>
+      <p style="color:var(--text-secondary);margin-top:0;margin-bottom:18px;">
+        Semua jawaban, data percobaan Lab Maya, poin, dan lencana yang tersimpan di perangkat ini akan dihapus. Apakah kamu yakin?
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" id="btnCancelReset" class="btn btn-secondary">Batal</button>
+        <button type="button" id="btnConfirmReset" class="btn btn-danger">Ya, Hapus &amp; Mulai Ulang</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Polyfill roundRect untuk kompatibilitas browser HP spesifikasi rendah */
+    if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        const rad = typeof r === "number" ? r : (Array.isArray(r) ? r[0] : 4);
+        this.beginPath();
+        this.moveTo(x + rad, y);
+        this.arcTo(x + w, y, x + w, y + h, rad);
+        this.arcTo(x + w, y + h, x, y + h, rad);
+        this.arcTo(x, y + h, x, y, rad);
+        this.arcTo(x, y, x + w, y, rad);
+        this.closePath();
+        return this;
+      };
+    }
+
+    /* ============================================================================
+       KONFIGURASI GURU (MUDAH DIEDIT)
+       Guru dapat mengubah identitas sekolah, tujuan pembelajaran, batas slider,
+       teks materi, soal kuis, dan soal evaluasi di objek APP_CONFIG di bawah ini.
+       ============================================================================ */
+    const APP_CONFIG = {
+      sekolah: "SMP Negeri 10 Jember",
+      jenjang: "SMP · Kelas 8 · Fase D",
+      mapel: "Ilmu Pengetahuan Alam (IPA)",
+      topik: "Usaha, Energi, dan Pesawat Sederhana",
+      durasi: "3 JP (±120 menit)",
+      storageKey: "lkpd_ipa8_usaha_energi_smpn10jember_v1",
+      tujuanPembelajaran: [
+        "1. Menjelaskan konsep Usaha dan Daya serta menganalisis variabel-variabel yang memengaruhinya melalui percobaan.",
+        "2. Mengidentifikasi jenis energi (kinetik dan potensial), menjelaskan hubungan usaha-energi, serta menyajikan informasi sumber energi terbarukan.",
+        "3. Menjelaskan manfaat dan cara kerja berbagai pesawat sederhana serta memilih pesawat sederhana yang tepat untuk menyelesaikan masalah."
+      ],
+      fisika: {
+        g: 10, // percepatan gravitasi (m/s^2) standar buku IPA SMP Kelas 8
+        slider: {
+          aktivitas: { min: 0, max: 10, step: 0.5, defaultVal: 4, unit: "m/s" },
+          massa: { min: 10, max: 80, step: 5, defaultVal: 30, unit: "kg" },
+          ketinggian: { min: 0, max: 12, step: 1, defaultVal: 4, unit: "m" },
+          waktu: { min: 2, max: 20, step: 1, defaultVal: 5, unit: "s" }
+        },
+        asumsiSimulasi: [
+          "Percepatan gravitasi bumi dibulatkan menjadi g = 10 m/s² (sesuai standar buku teks IPA SMP Kelas 8).",
+          "Pada mode Uji Luncuran ideal, gaya gesek udara dan roda lintasan diabaikan sehingga Energi Mekanik (Em = Ep + Ek) bernilai tetap.",
+          "Usaha total (W) dihitung dari perubahan energi mekanik sejak keadaan diam di dasar lintasan (W = Ep + Ek), dan Daya (P) = W / t."
+        ]
+      },
+      stages: [
+        { id: 0, short: "Identitas", title: "Pembuka & Identitas Siswa", badge: "Mekanik Terdaftar", hint: "Selamat datang di Bengkel Sains SMP Negeri 10 Jember! Isi nama, kelas, dan nomor absenmu untuk menerima kartu tugas resmi." },
+        { id: 1, short: "Misi 1", title: "Temukan Masalah", badge: "Pengamat Jitu", hint: "Perhatikan pekerja kebun kopi di lereng Argopuro Jember! Mengapa mendorong karung yang macet tidak menghasilkan usaha fisika, sedangkan memakai papan miring terasa lebih ringan?" },
+        { id: 2, short: "Misi 2", title: "Pelajari Konsep", badge: "Pembelajar Tangguh", hint: "Pelajari 4 kartu konsep penting: Usaha-Daya, Energi Kinetik-Potensial, Energi Terbarukan, dan Pesawat Sederhana, lalu selesaikan latihan pasangkan & mini-kuis!" },
+        { id: 3, short: "Misi 3", title: "Lab Maya Aktivitas", badge: "Peneliti Lab Maya", hint: "Geser Slider Aktivitas, Massa, Ketinggian, dan Waktu untuk mengamati perubahan Ep, Ek, Em, dan Daya. Rekam minimal 3 Data Simulasi ke tabel!" },
+        { id: 4, short: "Misi 4", title: "Olah Data", badge: "Analis Data Sains", hint: "Periksa grafik otomatis dari percobaanmu di Misi 3. Uji satu hitungan numerasi lalu tuliskan pola hubungan antarvariabel yang kamu temukan." },
+        { id: 5, short: "Misi 5", title: "Rancang Solusi", badge: "Perancang Rekayasa", hint: "Tantangan Bengkel Jember: Naikkan karung kopi 60 kg (600 N) setinggi 1,5 m dengan tenaga pekerja maksimal 200 N! Pilih pesawat sederhana yang tepat." },
+        { id: 6, short: "Misi 6", title: "Simpulkan", badge: "Penyimpul Cerdas", hint: "Bandingkan dugaan awalmu di Misi 1 dengan data Lab Maya, kaitkan dengan kehidupan sehari-hari di Jember, dan lakukan refleksi." },
+        { id: 7, short: "Misi 7", title: "Evaluasi Akhir", badge: "Master Mekanika", hint: "Selesaikan 5 soal evaluasi dengan teliti. Baca pembahasan ilmiah setelah selesai untuk memperkuat pemahamanmu!" },
+        { id: 8, short: "Rekap PDF", title: "Rekap, Lencana & Unduh PDF", badge: "Ahli Mekanik Utama", hint: "Luar biasa! Periksa perolehan lencana dan level mekanikmu, lalu unduh laporan LKPD lengkap dalam format PDF." }
+      ],
+      misi2Matching: [
+        { id: "m1", prompt: "Mendorong gerobak kopi sejauh 8 meter dengan gaya 50 N", answer: "Usaha (W = F x s)" },
+        { id: "m2", prompt: "Energi yang dimiliki gerobak saat melaju kencang di jalan datar", answer: "Energi Kinetik (Ek)" },
+        { id: "m3", prompt: "Energi karung kopi yang berada di rak gudang setinggi 3 meter", answer: "Energi Potensial (Ep)" },
+        { id: "m4", prompt: "Papan miring untuk menaikkan peti kopi ke bak truk agar gaya lebih ringan", answer: "Pesawat Sederhana (Bidang Miring)" },
+        { id: "m5", prompt: "Pembangkit listrik tenaga air aliran sungai di lereng Gunung Argopuro", answer: "Energi Terbarukan (Mikrohidro)" }
+      ],
+      misi2Quiz: [
+        {
+          id: "q2_1",
+          question: "Budi mendorong lemari besi di gudang sekuat tenaga dengan gaya 300 N selama 1 menit, tetapi lemari sama sekali tidak bergeser (s = 0 m). Berapakah usaha fisika yang dilakukan Budi?",
+          options: ["300 Joule", "18.000 Joule", "0 Joule", "5 Joule"],
+          correctIndex: 2,
+          hint1: "Ingat rumus Usaha dalam IPA: W = F × s.",
+          hint2: "Jika perpindahan (s) bernilai 0 meter, maka hasil kali F × 0 pasti nol!",
+          explanation: "Dalam fisika, Usaha (W) = Gaya (F) × Perpindahan (s). Karena lemari tidak berpindah (s = 0 m), maka W = 300 N × 0 m = 0 Joule."
+        },
+        {
+          id: "q2_2",
+          question: "Jika kecepatan gerak gerobak kopi dilipatgandakan menjadi 2 kali semula pada massa yang sama, maka Energi Kinetiknya menjadi ...",
+          options: ["Tetap sama", "2 kali lebih besar", "4 kali lebih besar", "Setengah kali semula"],
+          correctIndex: 2,
+          hint1: "Perhatikan pangkat pada rumus Energi Kinetik: Ek = ½ × m × v².",
+          hint2: "Kecepatan (v) dikuadratkan! Jika v menjadi 2v, hitunglah (2)².",
+          explanation: "Karena Ek sebanding dengan kuadrat kecepatan (v²), ketika v menjadi 2 kali lipat, maka (2)² = 4 kali lebih besar."
+        }
+      ],
+      misi7Evaluasi: [
+        {
+          id: "ev1",
+          question: "1. Pak Tono mendorong gerobak berisi biji kopi dengan gaya konstan 120 N sehingga gerobak berpindah sejauh 10 meter dalam waktu 20 sekon. Berapakah Usaha (W) dan Daya (P) yang dihasilkan Pak Tono?",
+          options: [
+            "W = 1.200 J dan P = 60 W",
+            "W = 120 J dan P = 6 W",
+            "W = 1.200 J dan P = 24.000 W",
+            "W = 240 J dan P = 12 W"
+          ],
+          correctIndex: 0,
+          hint1: "Hitung Usaha lebih dulu dengan W = F × s.",
+          hint2: "Setelah mendapat W = 1.200 J, bagi dengan waktu t = 20 s untuk memperoleh Daya (P = W / t).",
+          explanation: "Usaha W = F × s = 120 N × 10 m = 1.200 Joule. Daya P = W / t = 1.200 J / 20 s = 60 Watt."
+        },
+        {
+          id: "ev2",
+          question: "2. Dua benda bermassa sama (20 kg) berada pada kondisi berbeda: Benda A diam di ketinggian 6 m, sedangkan Benda B bergerak di tanah (h = 0 m) dengan kecepatan 10 m/s (g = 10 m/s²). Manakah pernyataan yang benar?",
+          options: [
+            "Energi potensial A (1.200 J) lebih besar daripada energi kinetik B (1.000 J)",
+            "Energi potensial A (120 J) lebih kecil daripada energi kinetik B (1.000 J)",
+            "Energi potensial A sama besar dengan energi kinetik B",
+            "Benda A dan B sama-sama tidak memiliki energi mekanik"
+          ],
+          correctIndex: 0,
+          hint1: "Gunakan Ep = m × g × h untuk benda A, dan Ek = ½ × m × v² untuk benda B.",
+          hint2: "Ep(A) = 20 × 10 × 6 = 1.200 J; Ek(B) = 0,5 × 20 × 10² = 1.000 J.",
+          explanation: "Ep(A) = 20 kg × 10 m/s² × 6 m = 1.200 J. Ek(B) = ½ × 20 kg × (10 m/s)² = 1.000 J. Jadi Ep(A) lebih besar daripada Ek(B)."
+        },
+        {
+          id: "ev3",
+          question: "3. Sebuah karung kopi meluncur turun tanpa gesekan dari atas papan miring setinggi 5 m. Perubahan energi utama yang terjadi selama karung meluncur ke bawah adalah ...",
+          options: [
+            "Energi kinetik berubah menjadi energi potensial hingga habis",
+            "Energi potensial berkurang dan berubah menjadi energi kinetik, sementara energi mekanik tetap",
+            "Energi mekanik hilang seluruhnya saat mencapai dasar",
+            "Energi listrik berubah menjadi energi kimia"
+          ],
+          correctIndex: 1,
+          hint1: "Saat meluncur ke bawah, ketinggian (h) berkurang sedangkan kecepatan (v) bertambah.",
+          hint2: "Ingat Hukum Kekekalan Energi Mekanik: Em = Ep + Ek selalu tetap (bila gesekan diabaikan).",
+          explanation: "Saat turun, ketinggian berkurang sehingga Ep menurun dan berubah menjadi Ek (kecepatan bertambah). Jumlah Em = Ep + Ek tetap konstan."
+        },
+        {
+          id: "ev4",
+          question: "4. Daerah lereng Gunung Argopuro di Jember memiliki aliran sungai deras dan limbah kulit kopi melimpah. Sumber energi terbarukan lokal yang paling sesuai dikembangkan untuk listrik warga adalah ...",
+          options: [
+            "Batu bara dan solar",
+            "PLTMH (Mikrohidro) dari aliran sungai dan biomassa kulit kopi",
+            "Bahan bakar minyak tanah dan gas elpiji",
+            "Energi nuklir skala besar"
+          ],
+          correctIndex: 1,
+          hint1: "Pilih sumber energi yang dapat diperbarui secara alami dan sesuai potensi lokal Jember.",
+          hint2: "Aliran sungai menggerakkan turbin mikrohidro (PLTMH), sedangkan limbah kulit kopi merupakan biomassa.",
+          explanation: "Mikrohidro (energi air) dan biomassa (limbah organik kulit kopi) adalah sumber energi terbarukan yang ramah lingkungan dan sesuai potensi alam Jember."
+        },
+        {
+          id: "ev5",
+          question: "5. Untuk menaikkan peti bermassa 40 kg (berat w = 400 N) ke truk setinggi 1,5 m, pekerja memakai papan bidang miring licin sepanjang 4,5 m. Berapakah gaya dorong (kuasa) minimal yang dibutuhkan dan keuntungan mekanisnya?",
+          options: [
+            "KM = 3 dan Gaya dorong = 133,3 N (Usaha tetap 600 J)",
+            "KM = 3 dan Gaya dorong = 1.200 N (Usaha berkurang)",
+            "KM = 1,5 dan Gaya dorong = 200 N",
+            "KM = 4,5 dan Gaya dorong = 88,9 N"
+          ],
+          correctIndex: 0,
+          hint1: "Keuntungan Mekanis bidang miring adalah KM = panjang lintasan (s) / tinggi (h).",
+          hint2: "KM = 4,5 / 1,5 = 3. Gaya kuasa Fk = w / KM = 400 N / 3 ≈ 133,3 N. Ingat usaha W = w × h tetap 600 J!",
+          explanation: "KM = s / h = 4,5 / 1,5 = 3. Gaya dorong Fk = 400 / 3 = 133,3 N. Pesawat sederhana memperkecil gaya, bukan mengurangi usaha (W = 600 J tetap)."
+        }
+      ],
+      badges: [
+        { id: 0, name: "Mekanik Terdaftar", desc: "Melengkapi identitas diri di Bengkel Sains SMPN 10 Jember." },
+        { id: 1, name: "Pengamat Jitu", desc: "Merumuskan masalah dan dugaan awal fenomena usaha-energi." },
+        { id: 2, name: "Pembelajar Tangguh", desc: "Menuntaskan materi interaktif, menjodohkan, dan mini-kuis." },
+        { id: 3, name: "Peneliti Lab Maya", desc: "Merekam minimal 3 Data Simulasi dan mengidentifikasi variabel." },
+        { id: 4, name: "Analis Data Sains", desc: "Mengolah grafik perubahan energi dan menafsirkan polanya." },
+        { id: 5, name: "Perancang Rekayasa", desc: "Merancang sistem pesawat sederhana hemat gaya (KM >= 3)." },
+        { id: 6, name: "Penyimpul Cerdas", desc: "Menyimpulkan hasil penyelidikan dan refleksi belajar." },
+        { id: 7, name: "Master Mekanika", desc: "Menyelesaikan evaluasi akhir materi Usaha, Energi & Pesawat Sederhana." }
+      ],
+      sumberRujukan: [
+        "Buku Siswa & Buku Guru Ilmu Pengetahuan Alam SMP/MTs Kelas VIII Kurikulum Merdeka, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia.",
+        "Hukum Kekekalan Energi Mekanik dan Teorema Usaha-Energi dalam mekanika klasik (tanpa gaya non-konservatif).",
+        "Direktorat Jenderal Energi Baru, Terbarukan, dan Konservasi Energi (EBTKE), Kementerian ESDM RI (konsep umum energi surya, mikrohidro, dan biomassa)."
+      ]
+    };
+
+    /* ============================================================================
+       STATE APLIKASI & PENYIMPANAN OTOMATIS (LOCALSTORAGE)
+       ============================================================================ */
+    function getTodayIndo() {
+      try {
+        return new Date().toLocaleDateString("id-ID", {
+          weekday: "long", year: "numeric", month: "long", day: "numeric"
+        });
+      } catch (e) {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function createInitialState() {
+      return {
+        currentStage: 0,
+        unlockedStage: 0,
+        completedStages: [],
+        points: 0,
+        stars: 0,
+        fontScale: 1,
+        audioEnabled: true,
+        identitas: {
+          nama: "",
+          kelas: "VIII-A",
+          absen: "",
+          tanggal: getTodayIndo()
+        },
+        misi1: {
+          pertanyaanSiswa: "",
+          prediksiArah: "",
+          hipotesis: ""
+        },
+        misi2: {
+          activeTab: 0,
+          matching: {},
+          matchingChecked: false,
+          quizAnswers: {},
+          quizHintsUsed: {},
+          quizChecked: false
+        },
+        misi3: {
+          aktivitas: APP_CONFIG.fisika.slider.aktivitas.defaultVal,
+          massa: APP_CONFIG.fisika.slider.massa.defaultVal,
+          ketinggian: APP_CONFIG.fisika.slider.ketinggian.defaultVal,
+          waktu: APP_CONFIG.fisika.slider.waktu.defaultVal,
+          records: [],
+          varBebas: "",
+          varTerikat: "",
+          varKontrol: "",
+          catatanLab: ""
+        },
+        misi4: {
+          cekHitungEm: "",
+          cekHitungChecked: false,
+          interpretasi: ""
+        },
+        misi5: {
+          alatDipilih: "bidang_miring",
+          panjangPapan: 4.5,
+          jumlahKatrol: 3,
+          lenganKuasa: 3.0,
+          energiTerbarukan: "mikrohidro",
+          alasanDesain: "",
+          prediksiHasil: ""
+        },
+        misi6: {
+          kesimpulanHipotesis: "",
+          kaitanHarian: "",
+          pemahamanDiri: "paham",
+          refleksi: ""
+        },
+        misi7: {
+          answers: {},
+          hintsUsed: {},
+          submitted: false,
+          score: 0
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(APP_CONFIG.storageKey);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          ...base,
+          ...parsed,
+          identitas: { ...base.identitas, ...(parsed.identitas || {}) },
+          misi1: { ...base.misi1, ...(parsed.misi1 || {}) },
+          misi2: { ...base.misi2, ...(parsed.misi2 || {}) },
+          misi3: { ...base.misi3, ...(parsed.misi3 || {}) },
+          misi4: { ...base.misi4, ...(parsed.misi4 || {}) },
+          misi5: { ...base.misi5, ...(parsed.misi5 || {}) },
+          misi6: { ...base.misi6, ...(parsed.misi6 || {}) },
+          misi7: { ...base.misi7, ...(parsed.misi7 || {}) }
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(appState));
+      } catch (e) {
+        // Abaikan jika storage penuh atau diblokir
+      }
+    }
+
+    /* ============================================================================
+       EFEK SUARA WEBAUDIO SEDERHANA & KONFETI
+       ============================================================================ */
+    let audioCtx = null;
+    function playTone(freq, duration = 0.1, type = "sine", vol = 0.08) {
+      if (!appState.audioEnabled) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 0.11, "triangle", 0.09);
+      setTimeout(() => playTone(659.25, 0.12, "triangle", 0.09), 90);
+      setTimeout(() => playTone(783.99, 0.18, "triangle", 0.09), 180);
+    }
+
+    function playRecordBeep() {
+      playTone(660, 0.08, "sine", 0.07);
+      setTimeout(() => playTone(880, 0.12, "sine", 0.07), 70);
+    }
+
+    function playErrorBeep() {
+      playTone(260, 0.14, "sawtooth", 0.05);
+    }
+
+    let bgmUnlockAttached = false;
+    function syncBackgroundMusic() {
+      const bgm = document.getElementById("bgMusic");
+      if (!bgm) return;
+      bgm.loop = true;
+      bgm.volume = 0.28;
+
+      const shouldPlay = appState.currentStage >= 1 && appState.audioEnabled;
+      if (shouldPlay) {
+        if (bgm.paused) {
+          const playPromise = bgm.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              if (!bgmUnlockAttached) {
+                bgmUnlockAttached = true;
+                const resumeOnGesture = () => {
+                  bgmUnlockAttached = false;
+                  document.removeEventListener("pointerdown", resumeOnGesture);
+                  document.removeEventListener("keydown", resumeOnGesture);
+                  syncBackgroundMusic();
+                };
+                document.addEventListener("pointerdown", resumeOnGesture, { once: true });
+                document.addEventListener("keydown", resumeOnGesture, { once: true });
+              }
+            });
+          }
+        }
+      } else {
+        if (!bgm.paused) bgm.pause();
+        if (appState.currentStage === 0) {
+          try { bgm.currentTime = 0; } catch (e) {}
+        }
+      }
+    }
+
+    function launchConfetti() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) return;
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#0284C7", "#059669", "#EA580C", "#F59E0B", "#38BDF8"];
+      const particles = Array.from({ length: 48 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 80,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2
+      }));
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.08;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 75) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ============================================================================
+       MODEL ILMIAH & PERHITUNGAN FISIKA LAB MAYA
+       Rumus:
+       - Ep = m * g * h (Joule)
+       - Ek = 0.5 * m * v^2 (Joule)
+       - Em = Ep + Ek (Joule)
+       - Usaha Ideal W = Em (Joule)
+       - Daya P = W / t (Watt)
+       ============================================================================ */
+    function getActivityLabel(v) {
+      if (v === 0) return "Diam / Istirahat";
+      if (v <= 2.5) return "Jalan Santai";
+      if (v <= 5.0) return "Jalan Cepat";
+      if (v <= 7.5) return "Lari Ringan";
+      return "Dorong Penuh / Sprint";
+    }
+
+    function computePhysics(v, m, h, t) {
+      const g = APP_CONFIG.fisika.g;
+      const ep = m * g * h;
+      const ek = 0.5 * m * v * v;
+      const em = ep + ek;
+      const usaha = em;
+      const daya = t > 0 ? usaha / t : 0;
+      return { ep, ek, em, usaha, daya };
+    }
+
+    function fmtNum(n, dec = 1) {
+      return Number(n).toLocaleString("id-ID", {
+        minimumFractionDigits: dec === 0 ? 0 : 0,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ============================================================================
+       PROGRES, GAMIFIKASI & NAVIGASI TAHAP
+       ============================================================================ */
+    function markStageCompleted(stageId, bonusPoints = 20) {
+      if (!appState.completedStages.includes(stageId)) {
+        appState.completedStages.push(stageId);
+        appState.points += bonusPoints;
+        appState.stars += 1;
+        playSuccessChime();
+        launchConfetti();
+      }
+      if (appState.unlockedStage < stageId + 1 && stageId + 1 < APP_CONFIG.stages.length) {
+        appState.unlockedStage = stageId + 1;
+      }
+      saveState();
+    }
+
+    function getMechanicLevel() {
+      const count = appState.completedStages.length;
+      if (count >= 8 && appState.misi7.score >= 80) return "Ahli Mekanik Utama Jember";
+      if (count >= 6) return "Ahli Mekanik Terampil";
+      if (count >= 3) return "Mekanik Muda Bengkel";
+      return "Magang Bengkel Sains";
+    }
+
+    function updateHeaderUI() {
+      document.documentElement.style.setProperty("--font-scale", String(appState.fontScale));
+      const doneCount = appState.completedStages.filter(id => id < 8).length;
+      const pct = Math.round((doneCount / 8) * 100);
+      document.getElementById("globalProgressFill").style.width = pct + "%";
+      document.getElementById("globalProgressText").textContent = `${doneCount}/8 Misi`;
+      document.getElementById("metaStudentName").textContent = appState.identitas.nama.trim()
+        ? `${appState.identitas.nama.trim()} (${appState.identitas.kelas})`
+        : "Siswa: Belum diisi";
+      document.getElementById("metaPoints").textContent = `Poin: ${appState.points}`;
+      document.getElementById("metaStars").textContent = `Bintang: ${appState.stars}`;
+
+      const audioBtn = document.getElementById("btnAudioToggle");
+      audioBtn.textContent = appState.audioEnabled ? "Suara: Aktif" : "Suara: Bisu";
+      audioBtn.setAttribute("aria-pressed", String(!appState.audioEnabled));
+
+      const stageInfo = APP_CONFIG.stages[appState.currentStage];
+      document.getElementById("mascotMessage").textContent = stageInfo.hint;
+
+      // Render stepper
+      const stepper = document.getElementById("missionStepper");
+      stepper.innerHTML = APP_CONFIG.stages.map(st => {
+        const isActive = st.id === appState.currentStage;
+        const isDone = appState.completedStages.includes(st.id);
+        const isLocked = st.id > appState.unlockedStage;
+        return `
+          <button
+            type="button"
+            class="step-btn ${isActive ? "active" : ""} ${isDone ? "done" : ""}"
+            ${isLocked ? "disabled" : ""}
+            data-stage-nav="${st.id}"
+            aria-current="${isActive ? "step" : "false"}"
+          >
+            <span class="step-num">${isDone && !isActive ? "✓" : st.id}</span>
+            <span>${escapeHtml(st.short)}</span>
+          </button>
+        `;
+      }).join("");
+
+      stepper.querySelectorAll("[data-stage-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.getAttribute("data-stage-nav"));
+          if (target <= appState.unlockedStage) {
+            goToStage(target);
+          }
+        });
+      });
+    }
+
+    function goToStage(stageId) {
+      stopLabAnimation();
+      appState.currentStage = stageId;
+      saveState();
+      syncBackgroundMusic();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showValidation(msg) {
+      playErrorBeep();
+      const el = document.getElementById("stageValidation");
+      if (el) {
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    /* ============================================================================
+       ANIMASI CANVAS LAB MAYA (MISI 3) & GRAFIK OLAH DATA (MISI 4)
+       ============================================================================ */
+    let labAnimFrame = null;
+    let labSimState = {
+      playing: true,
+      slideMode: false,
+      slideProgress: 0, // 0..1 ketika meluncur turun
+      wheelAngle: 0,
+      cartPhaseX: 0
+    };
+
+    function stopLabAnimation() {
+      if (labAnimFrame) {
+        cancelAnimationFrame(labAnimFrame);
+        labAnimFrame = null;
+      }
+    }
+
+    function draw3DBar(ctx, x, yBottom, width, maxH, ratio, colorTop, colorFront, colorSide, label, valueText) {
+      const h = Math.max(4, Math.min(maxH, maxH * ratio));
+      const yTop = yBottom - h;
+      const depth = 10;
+
+      // Front face
+      ctx.fillStyle = colorFront;
+      ctx.fillRect(x, yTop, width, h);
+
+      // Top 3D bevel face
+      ctx.fillStyle = colorTop;
+      ctx.beginPath();
+      ctx.moveTo(x, yTop);
+      ctx.lineTo(x + depth, yTop - depth * 0.6);
+      ctx.lineTo(x + width + depth, yTop - depth * 0.6);
+      ctx.lineTo(x + width, yTop);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right side 3D face
+      ctx.fillStyle = colorSide;
+      ctx.beginPath();
+      ctx.moveTo(x + width, yTop);
+      ctx.lineTo(x + width + depth, yTop - depth * 0.6);
+      ctx.lineTo(x + width + depth, yBottom - depth * 0.6);
+      ctx.lineTo(x + width, yBottom);
+      ctx.closePath();
+      ctx.fill();
+
+      // Label & numeric value
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "700 12px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x + width / 2, yBottom + 18);
+      ctx.font = "700 11px monospace";
+      ctx.fillText(valueText, x + width / 2, yTop - 12);
+    }
+
+    function renderLabCanvas() {
+      const canvas = document.getElementById("labCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const { aktivitas, massa, ketinggian, waktu } = appState.misi3;
+      let effH = ketinggian;
+      let effV = aktivitas;
+
+      // Jika sedang mode Uji Luncuran (konversi Ep -> Ek)
+      if (labSimState.slideMode) {
+        const g = APP_CONFIG.fisika.g;
+        const startEm = massa * g * ketinggian + 0.5 * massa * aktivitas * aktivitas;
+        effH = ketinggian * (1 - labSimState.slideProgress);
+        const currentEp = massa * g * effH;
+        const currentEk = Math.max(0, startEm - currentEp);
+        effV = Math.sqrt((2 * currentEk) / massa);
+      }
+
+      const phys = computePhysics(effV, massa, effH, waktu);
+
+      // Clear & Sky/Workshop Background
+      ctx.clearRect(0, 0, W, H);
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+      skyGrad.addColorStop(0, "#E0F2FE");
+      skyGrad.addColorStop(0.68, "#F8FAFC");
+      skyGrad.addColorStop(1, "#DCE7F3");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Perbukitan Argopuro Jember (latar lembut)
+      ctx.fillStyle = "#BAE6FD";
+      ctx.beginPath();
+      ctx.moveTo(0, 235);
+      ctx.quadraticCurveTo(130, 170, 260, 225);
+      ctx.quadraticCurveTo(380, 185, 500, 235);
+      ctx.lineTo(500, 265);
+      ctx.lineTo(0, 265);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lantai Bengkel Sains 3D
+      ctx.fillStyle = "#CBD5E1";
+      ctx.fillRect(0, 260, W, H - 260);
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillRect(0, 260, W, 5);
+
+      // Skala Ketinggian (Mistar 0 - 12 m)
+      const baseFloorY = 260;
+      const maxPixH = 144; // 12 m -> 12 px per meter
+      ctx.strokeStyle = "#64748B";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(32, baseFloorY - maxPixH);
+      ctx.lineTo(32, baseFloorY);
+      ctx.stroke();
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "600 10px monospace";
+      ctx.textAlign = "right";
+      for (let mMark = 0; mMark <= 12; mMark += 3) {
+        const py = baseFloorY - mMark * 12;
+        ctx.beginPath();
+        ctx.moveTo(27, py);
+        ctx.lineTo(37, py);
+        ctx.stroke();
+        ctx.fillText(`${mMark}m`, 25, py + 3);
+      }
+
+      // Platform / Ramp Ketinggian
+      const platY = baseFloorY - effH * 12;
+      const startPlatY = baseFloorY - ketinggian * 12;
+
+      if (ketinggian > 0) {
+        // Menggambar lintasan miring 3D dari kiri (x=55, startPlatY) ke kanan (x=370, baseFloorY)
+        ctx.fillStyle = "#E2E8F0";
+        ctx.strokeStyle = "#64748B";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(55, startPlatY);
+        ctx.lineTo(360, baseFloorY);
+        ctx.lineTo(55, baseFloorY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Garis tebal papan lintasan
+        ctx.strokeStyle = "#D97706";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(55, startPlatY);
+        ctx.lineTo(360, baseFloorY);
+        ctx.stroke();
+      } else {
+        // Lintasan datar
+        ctx.fillStyle = "#D97706";
+        ctx.fillRect(55, baseFloorY - 4, 340, 6);
+      }
+
+      // Posisi Gerobak Kopi
+      let cartX = 165;
+      let cartY = platY;
+      let rampAngle = 0;
+
+      if (ketinggian > 0) {
+        rampAngle = Math.atan2(baseFloorY - startPlatY, 360 - 55);
+        if (labSimState.slideMode) {
+          cartX = 85 + labSimState.slideProgress * 255;
+          cartY = startPlatY + (cartX - 55) * Math.tan(rampAngle);
+        } else {
+          // Pada mode slider aktivitas, gerobak ditaruh di posisi ketinggian h di lintasan/platform datar kecil
+          const tRatio = 1 - ketinggian / 12;
+          cartX = 95 + (Math.sin(labSimState.cartPhaseX) * 18);
+          cartY = startPlatY;
+          // Gambar penyangga platform tinggi di posisi kiri agar h tepat secara visual
+          ctx.fillStyle = "#94A3B8";
+          ctx.fillRect(55, startPlatY, 130, 10);
+          ctx.fillStyle = "#64748B";
+          ctx.fillRect(65, startPlatY + 10, 10, baseFloorY - startPlatY - 10);
+          ctx.fillRect(165, startPlatY + 10, 10, baseFloorY - startPlatY - 10);
+          rampAngle = 0;
+        }
+      } else {
+        cartX = 110 + (labSimState.cartPhaseX % 220);
+        cartY = baseFloorY;
+      }
+
+      // Gambar Gerobak & Karung Kopi 3D-styled
+      ctx.save();
+      ctx.translate(cartX, cartY);
+      ctx.rotate(rampAngle);
+
+      // Bayangan
+      ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 34, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Karung Kopi (ukuran visual proporsional terhadap massa)
+      const sackScale = 0.8 + (massa / 80) * 0.45;
+      ctx.save();
+      ctx.translate(0, -18);
+      ctx.scale(sackScale, sackScale);
+      ctx.fillStyle = "#B45309";
+      ctx.strokeStyle = "#78350F";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-20, -24, 40, 24, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#FEF3C7";
+      ctx.font = "800 9px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${massa} kg`, 0, -9);
+      ctx.restore();
+
+      // Bak Gerobak 3D
+      ctx.fillStyle = "#0284C7";
+      ctx.strokeStyle = "#0369A1";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-28, -20, 56, 12, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Roda berputar
+      [-18, 18].forEach(wx => {
+        ctx.save();
+        ctx.translate(wx, -7);
+        ctx.rotate(labSimState.wheelAngle);
+        ctx.fillStyle = "#1E293B";
+        ctx.beginPath();
+        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#94A3B8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-5, 0);
+        ctx.lineTo(5, 0);
+        ctx.moveTo(0, -5);
+        ctx.lineTo(0, 5);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Panah Vektor Kecepatan / Aktivitas
+      if (effV > 0.2) {
+        const arrowLen = Math.min(60, 14 + effV * 4.5);
+        ctx.strokeStyle = "#EA580C";
+        ctx.fillStyle = "#EA580C";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(32, -16);
+        ctx.lineTo(32 + arrowLen, -16);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(32 + arrowLen + 7, -16);
+        ctx.lineTo(32 + arrowLen - 2, -21);
+        ctx.lineTo(32 + arrowLen - 2, -11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.font = "800 10px monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(`v=${fmtNum(effV, 1)} m/s`, 32, -26);
+      }
+
+      ctx.restore();
+
+      // Panel Grafik Bar Energi 3D di Sisi Kanan Canvas
+      const panelX = 415;
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(panelX, 18, W - panelX - 16, H - 34, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "800 13px 'Segoe UI', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Diagram Energi Real-Time", panelX + 14, 40);
+      ctx.fillStyle = "#64748B";
+      ctx.font = "600 11px sans-serif";
+      ctx.fillText(`Aktivitas: ${getActivityLabel(effV)}`, panelX + 14, 56);
+
+      // Skala maksimum referensi bar (dinamis aman)
+      const maxScale = Math.max(2000, Math.ceil(phys.em / 1000) * 1000);
+      const barBaseY = 232;
+      const barMaxH = 135;
+
+      draw3DBar(
+        ctx, panelX + 24, barBaseY, 42, barMaxH,
+        phys.ep / maxScale,
+        "#38BDF8", "#0284C7", "#0369A1",
+        "Ep", `${fmtNum(phys.ep, 0)} J`
+      );
+
+      draw3DBar(
+        ctx, panelX + 96, barBaseY, 42, barMaxH,
+        phys.ek / maxScale,
+        "#FB923C", "#EA580C", "#C2410C",
+        "Ek", `${fmtNum(phys.ek, 0)} J`
+      );
+
+      draw3DBar(
+        ctx, panelX + 168, barBaseY, 42, barMaxH,
+        phys.em / maxScale,
+        "#34D399", "#059669", "#047857",
+        "Em", `${fmtNum(phys.em, 0)} J`
+      );
+
+      // Update live metric readouts outside canvas if present
+      const elEp = document.getElementById("liveEp");
+      const elEk = document.getElementById("liveEk");
+      const elEm = document.getElementById("liveEm");
+      const elP = document.getElementById("liveP");
+      if (elEp) elEp.textContent = `${fmtNum(phys.ep, 0)} J`;
+      if (elEk) elEk.textContent = `${fmtNum(phys.ek, 0)} J`;
+      if (elEm) elEm.textContent = `${fmtNum(phys.em, 0)} J`;
+      if (elP) elP.textContent = `${fmtNum(phys.daya, 1)} W`;
+    }
+
+    function startLabAnimation() {
+      stopLabAnimation();
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function loop() {
+        if (labSimState.playing && !reduced) {
+          const v = appState.misi3.aktivitas;
+          if (labSimState.slideMode) {
+            labSimState.slideProgress += 0.012;
+            labSimState.wheelAngle += 0.24;
+            if (labSimState.slideProgress >= 1) {
+              labSimState.slideProgress = 1;
+              labSimState.playing = false;
+              const btnPlay = document.getElementById("btnTogglePlay");
+              if (btnPlay) btnPlay.textContent = "Putar Simulasi";
+            }
+          } else {
+            labSimState.wheelAngle += v * 0.04;
+            labSimState.cartPhaseX += v * 0.25;
+          }
+        }
+        renderLabCanvas();
+        labAnimFrame = requestAnimationFrame(loop);
+      }
+      labAnimFrame = requestAnimationFrame(loop);
+    }
+
+    function drawDataChart() {
+      const canvas = document.getElementById("dataChartCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const records = appState.misi3.records;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, W, H);
+
+      if (!records.length) {
+        ctx.fillStyle = "#64748B";
+        ctx.font = "700 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Belum ada data simulasi. Rekam minimal 3 percobaan di Misi 3.", W / 2, H / 2);
+        return;
+      }
+
+      const padL = 68, padR = 24, padT = 46, padB = 52;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(500, ...records.map(r => r.em)) * 1.15;
+
+      // Title
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "800 14px 'Segoe UI', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Grafik Perbandingan Energi Ep, Ek, dan Em (Data Simulasi)", padL, 24);
+
+      // Legend
+      const legends = [
+        { label: "Ep (J)", color: "#0284C7" },
+        { label: "Ek (J)", color: "#EA580C" },
+        { label: "Em (J)", color: "#059669" }
+      ];
+      let lx = W - 230;
+      legends.forEach(lg => {
+        ctx.fillStyle = lg.color;
+        ctx.fillRect(lx, 13, 12, 12);
+        ctx.fillStyle = "#334155";
+        ctx.font = "700 11px sans-serif";
+        ctx.fillText(lg.label, lx + 16, 23);
+        lx += 72;
+      });
+
+      // Grid lines & Y axis
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 11px monospace";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + plotH - (plotH * i) / 4;
+        const val = Math.round((maxVal * i) / 4);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillText(`${val}`, padL - 8, y + 4);
+      }
+
+      // Axes
+      ctx.strokeStyle = "#64748B";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(W - padR, padT + plotH);
+      ctx.stroke();
+
+      // Bars per trial
+      const groupW = plotW / records.length;
+      const barW = Math.min(26, (groupW - 18) / 3);
+
+      records.forEach((r, idx) => {
+        const cx = padL + idx * groupW + groupW / 2;
+        const vals = [
+          { v: r.ep, c: "#0284C7" },
+          { v: r.ek, c: "#EA580C" },
+          { v: r.em, c: "#059669" }
+        ];
+        vals.forEach((item, bIdx) => {
+          const bh = (item.v / maxVal) * plotH;
+          const bx = cx - (barW * 1.5) + bIdx * (barW + 2);
+          const by = padT + plotH - bh;
+          ctx.fillStyle = item.c;
+          ctx.fillRect(bx, by, barW, bh);
+        });
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "700 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`Perc. ${idx + 1}`, cx, padT + plotH + 18);
+        ctx.fillStyle = "#64748B";
+        ctx.font = "600 10px monospace";
+        ctx.fillText(`v=${r.aktivitas}m/s · h=${r.ketinggian}m`, cx, padT + plotH + 33);
+      });
+    }
+
+    /* ============================================================================
+       RENDER PER TAHAP (MISI 0 s.d. MISI 8)
+       ============================================================================ */
+    function renderStage() {
+      updateHeaderUI();
+      const container = document.getElementById("stageContainer");
+      const st = appState.currentStage;
+
+      if (st === 0) renderStage0(container);
+      else if (st === 1) renderStage1(container);
+      else if (st === 2) renderStage2(container);
+      else if (st === 3) renderStage3(container);
+      else if (st === 4) renderStage4(container);
+      else if (st === 5) renderStage5(container);
+      else if (st === 6) renderStage6(container);
+      else if (st === 7) renderStage7(container);
+      else if (st === 8) renderStage8(container);
+    }
+
+    /* ---------- TAHAP 0: PEMBUKA & IDENTITAS ---------- */
+    function renderStage0(el) {
+      const iden = appState.identitas;
+      const kelasOptions = ["VIII-A", "VIII-B", "VIII-C", "VIII-D", "VIII-E", "VIII-F", "VIII-G", "VIII-H"];
+      el.innerHTML = `
+        <h1 class="section-title">${escapeHtml(APP_CONFIG.topik)}</h1>
+        <div class="meta-line">
+          <span>${escapeHtml(APP_CONFIG.sekolah)}</span>
+          <span aria-hidden="true">·</span>
+          <span>${escapeHtml(APP_CONFIG.jenjang)}</span>
+          <span aria-hidden="true">·</span>
+          <span>${escapeHtml(APP_CONFIG.mapel)}</span>
+          <span aria-hidden="true">·</span>
+          <span>Alokasi ${escapeHtml(APP_CONFIG.durasi)}</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="info-box">
+              <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Misi Besar di Bengkel Karya Jember</h2>
+              <p style="margin:0 0 10px;">
+                Gudang hasil bumi di sekitar <strong>${escapeHtml(APP_CONFIG.sekolah)}</strong> sedang memanen karung biji kopi kering. Kamu ditugaskan bersama <strong>Umoy Soesy (Ahli Mekanik)</strong> untuk menyelidiki bagaimana aktivitas mendorong gerobak mengubah energi, menghitung usaha dan daya, serta memilih pesawat sederhana yang paling hemat tenaga!
+              </p>
+              <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:6px;">Tujuan Pembelajaran</h3>
+              <ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--text-secondary);">
+                ${APP_CONFIG.tujuanPembelajaran.map(tp => `<li style="margin-bottom:4px;">${escapeHtml(tp)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:12px;">Kartu Identitas Siswa</h2>
+            <div class="field-group">
+              <label class="field-label" for="inpNama">Nama Lengkap Siswa *</label>
+              <input id="inpNama" class="input-ctrl" type="text" placeholder="Contoh: Siti Rahmawati" value="${escapeHtml(iden.nama)}" />
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="field-group">
+                <label class="field-label" for="inpKelas">Kelas *</label>
+                <select id="inpKelas" class="select-ctrl">
+                  ${kelasOptions.map(k => `<option value="${k}" ${iden.kelas === k ? "selected" : ""}>${k}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inpAbsen">Nomor Absen *</label>
+                <input id="inpAbsen" class="input-ctrl" type="number" min="1" max="45" placeholder="1 - 40" value="${escapeHtml(iden.absen)}" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inpTanggal">Tanggal Pengerjaan</label>
+              <input id="inpTanggal" class="input-ctrl" type="text" value="${escapeHtml(iden.tanggal)}" readonly style="background:var(--bg-subtle);" />
+            </div>
+          </div>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <span style="font-size:0.875rem;color:var(--text-secondary);">Progres tersimpan otomatis di perangkat ini.</span>
+          <button type="button" id="btnNext0" class="btn btn-primary">Mulai Misi 1 →</button>
+        </div>
+      `;
+
+      document.getElementById("inpNama").addEventListener("input", e => {
+        appState.identitas.nama = e.target.value;
+        saveState();
+      });
+      document.getElementById("inpKelas").addEventListener("change", e => {
+        appState.identitas.kelas = e.target.value;
+        saveState();
+      });
+      document.getElementById("inpAbsen").addEventListener("input", e => {
+        appState.identitas.absen = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("btnNext0").addEventListener("click", () => {
+        const nama = appState.identitas.nama.trim();
+        const absen = String(appState.identitas.absen).trim();
+        if (nama.length < 2) {
+          return showValidation("Isi Nama Lengkap Siswa minimal 2 huruf sebelum melanjutkan.");
+        }
+        if (!absen || Number(absen) < 1) {
+          return showValidation("Isi Nomor Absen dengan benar (angka 1 atau lebih).");
+        }
+        markStageCompleted(0, 15);
+        goToStage(1);
+      });
+    }
+
+    /* ---------- TAHAP 1: MISI 1 - TEMUKAN MASALAH ---------- */
+    function renderStage1(el) {
+      const m1 = appState.misi1;
+      const prediksiOpts = [
+        "Semakin cepat aktivitas/dorongan, Energi Kinetik makin besar; semakin tinggi posisi, Energi Potensial makin besar",
+        "Kecepatan aktivitas hanya memengaruhi Energi Potensial, tidak memengaruhi Energi Kinetik",
+        "Ketinggian dan kecepatan tidak memengaruhi jumlah Usaha dan Energi benda"
+      ];
+
+      el.innerHTML = `
+        <h1 class="section-title">Misi 1 · Temukan Masalah</h1>
+        <div class="meta-line">
+          <span>Fenomena Kontekstual Jember</span>
+          <span aria-hidden="true">·</span>
+          <span>Merumuskan Pertanyaan &amp; Dugaan Awal</span>
+        </div>
+
+        <div class="info-box">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Kasus di Gudang Kopi Lereng Argopuro</h2>
+          <p style="margin:0 0 8px;">
+            Pagi itu, dua pekerja di Jember menghadapi dua kejadian berbeda:
+          </p>
+          <ol style="margin:0;padding-left:20px;">
+            <li style="margin-bottom:6px;">
+              <strong>Kejadian A:</strong> Pak Dimas mendorong peti kopi yang roda gerobaknya tersangkut batu selama 3 menit sampai berkeringat, tetapi peti <em>tidak bergeser sedikit pun</em>.
+            </li>
+            <li>
+              <strong>Kejadian B:</strong> Bu Sari mendorong gerobak kopi di jalan menanjak dengan kecepatan berbeda-beda (jalan santai lalu berlari kecil) menuju gudang atas setinggi 4 meter.
+            </li>
+          </ol>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inpPertanyaan1">1. Pertanyaan Penyelidikan Siswa *</label>
+          <span class="field-hint">Tuliskan 1 pertanyaan ilmiahmu terkait kejadian di atas (misalnya: mengapa mendorong benda diam tidak menghasilkan usaha, atau bagaimana kecepatan/tinggi mengubah energi).</span>
+          <textarea id="inpPertanyaan1" class="textarea-ctrl" placeholder="Tuliskan pertanyaan penyelidikanmu di sini...">${escapeHtml(m1.pertanyaanSiswa)}</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">2. Prediksi Awal Perubahan Energi *</label>
+          <span class="field-hint">Pilih pernyataan dugaan awal yang menurutmu paling tepat sebelum melakukan percobaan di Lab Maya:</span>
+          <div class="choice-list" id="prediksiList">
+            ${prediksiOpts.map((opt, idx) => `
+              <button type="button" class="choice-item ${m1.prediksiArah === opt ? "selected" : ""}" data-pred-idx="${idx}">
+                <span class="choice-letter">${String.fromCharCode(65 + idx)}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inpHipotesis1">3. Alasan &amp; Dugaan Awal (Hipotesis) *</label>
+          <span class="field-hint">Jelaskan singkat alasan dugaanmu terhadap kasus Pak Dimas (peti tidak bergeser) dan kasus Bu Sari!</span>
+          <textarea id="inpHipotesis1" class="textarea-ctrl" placeholder="Menurut dugaan awal saya...">${escapeHtml(m1.hipotesis)}</textarea>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev1">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btnNext1">Simpan &amp; Lanjut ke Misi 2 →</button>
+        </div>
+      `;
+
+      document.getElementById("inpPertanyaan1").addEventListener("input", e => {
+        appState.misi1.pertanyaanSiswa = e.target.value;
+        saveState();
+      });
+      document.getElementById("inpHipotesis1").addEventListener("input", e => {
+        appState.misi1.hipotesis = e.target.value;
+        saveState();
+      });
+      el.querySelectorAll("[data-pred-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-pred-idx"));
+          appState.misi1.prediksiArah = prediksiOpts[idx];
+          playTone(540, 0.06);
+          saveState();
+          renderStage1(el);
+        });
+      });
+
+      document.getElementById("btnPrev1").addEventListener("click", () => goToStage(0));
+      document.getElementById("btnNext1").addEventListener("click", () => {
+        if (appState.misi1.pertanyaanSiswa.trim().length < 10) {
+          return showValidation("Tuliskan pertanyaan penyelidikanmu minimal 10 karakter.");
+        }
+        if (!appState.misi1.prediksiArah) {
+          return showValidation("Pilih salah satu prediksi awal perubahan energi.");
+        }
+        if (appState.misi1.hipotesis.trim().length < 10) {
+          return showValidation("Tuliskan alasan dugaan awal (hipotesis) minimal 10 karakter.");
+        }
+        markStageCompleted(1, 20);
+        goToStage(2);
+      });
+    }
+
+    /* ---------- TAHAP 2: MISI 2 - PELAJARI KONSEP ---------- */
+    function renderStage2(el) {
+      const m2 = appState.misi2;
+      const tabs = [
+        { title: "1. Usaha & Daya", body: `
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">Usaha (W) dan Daya (P)</h3>
+          <p>Dalam IPA, <strong>Usaha (W)</strong> terjadi jika gaya (F) menyebabkan benda berpindah sejauh (s):</p>
+          <div class="info-box tabular-nums" style="font-weight:800;font-size:1.05rem;">W = F × s &nbsp;&nbsp;(satuan: Joule, J)</div>
+          <p>Sedangkan <strong>Daya (P)</strong> adalah laju melakukan usaha tiap satuan waktu (t):</p>
+          <div class="info-box tabular-nums" style="font-weight:800;font-size:1.05rem;">P = W / t &nbsp;&nbsp;(satuan: Watt, W)</div>
+          <div class="info-box warning">
+            <strong>Waspadai Miskonsepsi!</strong> Merasa lelah mendorong tembok atau peti macet belum tentu melakukan usaha fisika. Jika perpindahan s = 0 m, maka Usaha W = 0 J.
+          </div>
+        ` },
+        { title: "2. Energi Kinetik & Potensial", body: `
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">Energi Kinetik, Potensial &amp; Mekanik</h3>
+          <p><strong>Energi Kinetik (Ek)</strong> dimiliki benda karena kecepatannya (v), sedangkan <strong>Energi Potensial Gravitasi (Ep)</strong> dimiliki benda karena ketinggiannya (h):</p>
+          <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+            <div class="info-box tabular-nums" style="margin:0;">
+              <strong>Energi Kinetik</strong><br/>Ek = ½ × m × v² (J)
+            </div>
+            <div class="info-box tabular-nums" style="margin:0;">
+              <strong>Energi Potensial</strong><br/>Ep = m × g × h (J)
+            </div>
+          </div>
+          <p><strong>Energi Mekanik (Em)</strong> = Ep + Ek. Pada sistem tanpa gesekan, energi hanya berubah bentuk (misal Ep berubah menjadi Ek saat benda turun), bukan hilang! Perubahan energi mekanik sama dengan Usaha total (W = ΔEm).</p>
+        ` },
+        { title: "3. Energi Terbarukan", body: `
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">Sumber Energi Terbarukan di Sekitar Kita</h3>
+          <p>Energi terbarukan berasal dari sumber daya alam yang dapat pulih secara berkelanjutan dan ramah lingkungan:</p>
+          <ul style="padding-left:20px;margin:8px 0;">
+            <li><strong>Energi Air (PLTA / Mikrohidro):</strong> Memanfaatkan aliran sungai deras di lereng pegunungan seperti Argopuro Jember untuk memutar turbin.</li>
+            <li><strong>Energi Surya (PLTS):</strong> Panel surya mengubah energi cahaya matahari menjadi listrik untuk penerangan atau pengering hasil bumi.</li>
+            <li><strong>Biomassa:</strong> Pemanfaatan limbah organik (seperti kulit kopi atau sekam) menjadi bahan bakar terbarukan.</li>
+            <li><strong>Energi Angin (PLTB):</strong> Energi kinetik angin memutar kincir penghasil listrik.</li>
+          </ul>
+        ` },
+        { title: "4. Pesawat Sederhana", body: `
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">Pesawat Sederhana &amp; Keuntungan Mekanis (KM)</h3>
+          <p>Pesawat sederhana membantu pekerjaan manusia dengan memperbesar gaya atau mengubah arah gaya:</p>
+          <ul style="padding-left:20px;margin:8px 0;">
+            <li><strong>Bidang Miring:</strong> Papan miring untuk menaikkan beban; KM = panjang lintasan (s) / tinggi (h).</li>
+            <li><strong>Pengungkit (Tuas):</strong> KM = Lengan Kuasa (lk) / Lengan Beban (lb).</li>
+            <li><strong>Katrol:</strong> Katrol tetap (KM = 1, ubah arah gaya), Katrol bebas (KM = 2), Katrol majemuk (KM = jumlah tali penahan beban).</li>
+            <li><strong>Roda Berporos:</strong> Memperkecil gesekan dan mempermudah gerak gerobak.</li>
+          </ul>
+          <div class="info-box warning">
+            <strong>Fakta Penting:</strong> Pesawat sederhana memperkecil gaya dorong/tarik, tetapi <strong>TIDAK mengurangi jumlah Usaha (W)</strong> yang dibutuhkan!
+          </div>
+        ` }
+      ];
+
+      const answerOptions = [
+        "Usaha (W = F x s)",
+        "Energi Kinetik (Ek)",
+        "Energi Potensial (Ep)",
+        "Pesawat Sederhana (Bidang Miring)",
+        "Energi Terbarukan (Mikrohidro)"
+      ];
+
+      el.innerHTML = `
+        <h1 class="section-title">Misi 2 · Pelajari Konsep</h1>
+        <div class="meta-line">
+          <span>Materi Interaktif</span>
+          <span aria-hidden="true">·</span>
+          <span>Kegiatan Pasangkan Konsep &amp; Mini-Kuis</span>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          ${tabs.map((tb, idx) => `
+            <button type="button" role="tab" class="tab-btn ${m2.activeTab === idx ? "active" : ""}" aria-selected="${m2.activeTab === idx}" data-tab-idx="${idx}">
+              ${escapeHtml(tb.title)}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="info-box" style="background:#FFFFFF;">
+          ${tabs[m2.activeTab].body}
+        </div>
+
+        <hr style="border:none;border-top:1.5px solid var(--border-hairline);margin:22px 0;" />
+
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">Aktivitas A · Pasangkan Fenomena dengan Konsep IPA *</h2>
+        <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:0;margin-bottom:12px;">Pilih konsep yang tepat untuk setiap situasi di bawah ini:</p>
+
+        <div class="match-grid">
+          ${APP_CONFIG.misi2Matching.map((item, idx) => {
+            const val = m2.matching[item.id] || "";
+            const isCorrect = val === item.answer;
+            let borderStyle = "";
+            if (m2.matchingChecked) {
+              borderStyle = isCorrect ? "border-color:var(--accent-emerald);background:#ECFDF5;" : "border-color:var(--accent-red);background:#FEF2F2;";
+            }
+            return `
+              <div class="match-card" style="${borderStyle}">
+                <label for="match_${item.id}" style="font-weight:700;font-size:0.9rem;">${idx + 1}. ${escapeHtml(item.prompt)}</label>
+                <select id="match_${item.id}" class="select-ctrl" data-match-id="${item.id}">
+                  <option value="">-- Pilih Konsep IPA --</option>
+                  ${answerOptions.map(opt => `<option value="${escapeHtml(opt)}" ${val === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+                </select>
+                ${m2.matchingChecked ? `<span style="font-size:0.8125rem;font-weight:700;color:${isCorrect ? "var(--accent-emerald-dark)" : "var(--accent-red)"};">${isCorrect ? "✓ Tepat sekali!" : "✕ Belum tepat, periksa lagi kartu konsep di atas."}</span>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" id="btnCheckMatch" class="btn btn-secondary">Periksa Pasangan Konsep</button>
+        </div>
+
+        <hr style="border:none;border-top:1.5px solid var(--border-hairline);margin:22px 0;" />
+
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:10px;">Aktivitas B · Mini-Kuis Pemahaman Konsep *</h2>
+        ${APP_CONFIG.misi2Quiz.map((q, qIdx) => {
+          const chosen = m2.quizAnswers[q.id];
+          const hintLevel = m2.quizHintsUsed[q.id] || 0;
+          const showResult = m2.quizChecked && chosen !== undefined;
+          const isOk = chosen === q.correctIndex;
+          return `
+            <div class="info-box" style="background:#FFFFFF;margin-bottom:14px;">
+              <p style="font-weight:700;margin-top:0;">${qIdx + 1}. ${escapeHtml(q.question)}</p>
+              <div class="choice-list">
+                ${q.options.map((opt, oIdx) => {
+                  let cls = chosen === oIdx ? "selected" : "";
+                  if (showResult) {
+                    if (oIdx === q.correctIndex) cls = "correct";
+                    else if (chosen === oIdx) cls = "wrong";
+                  }
+                  return `
+                    <button type="button" class="choice-item ${cls}" data-q2-id="${q.id}" data-q2-opt="${oIdx}">
+                      <span class="choice-letter">${String.fromCharCode(65 + oIdx)}</span>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-hint-q2="${q.id}">
+                  ${hintLevel === 0 ? "Minta Petunjuk 1" : hintLevel === 1 ? "Minta Petunjuk 2" : "Petunjuk Terbuka"}
+                </button>
+              </div>
+              ${hintLevel >= 1 ? `<p style="margin:8px 0 0;font-size:0.875rem;color:var(--accent-blue-dark);"><strong>Petunjuk 1:</strong> ${escapeHtml(q.hint1)}</p>` : ""}
+              ${hintLevel >= 2 ? `<p style="margin:4px 0 0;font-size:0.875rem;color:var(--accent-amber-dark);"><strong>Petunjuk 2:</strong> ${escapeHtml(q.hint2)}</p>` : ""}
+              ${showResult ? `<div class="info-box ${isOk ? "success" : "warning"}" style="margin-top:10px;margin-bottom:0;">
+                <strong>${isOk ? "Benar!" : "Mari pelajari:"}</strong> ${escapeHtml(q.explanation)}
+              </div>` : ""}
+            </div>
+          `;
+        }).join("")}
+
+        <div style="margin-top:8px;">
+          <button type="button" id="btnCheckQuiz2" class="btn btn-emerald">Periksa Mini-Kuis</button>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev2">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btnNext2">Lanjut ke Lab Maya (Misi 3) →</button>
+        </div>
+      `;
+
+      el.querySelectorAll("[data-tab-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.misi2.activeTab = Number(btn.getAttribute("data-tab-idx"));
+          playTone(480, 0.05);
+          saveState();
+          renderStage2(el);
+        });
+      });
+
+      el.querySelectorAll("[data-match-id]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const id = sel.getAttribute("data-match-id");
+          appState.misi2.matching[id] = sel.value;
+          appState.misi2.matchingChecked = false;
+          saveState();
+        });
+      });
+
+      document.getElementById("btnCheckMatch").addEventListener("click", () => {
+        appState.misi2.matchingChecked = true;
+        const allRight = APP_CONFIG.misi2Matching.every(m => appState.misi2.matching[m.id] === m.answer);
+        if (allRight) playSuccessChime(); else playErrorBeep();
+        saveState();
+        renderStage2(el);
+      });
+
+      el.querySelectorAll("[data-q2-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-q2-id");
+          const opt = Number(btn.getAttribute("data-q2-opt"));
+          appState.misi2.quizAnswers[qid] = opt;
+          appState.misi2.quizChecked = false;
+          playTone(520, 0.05);
+          saveState();
+          renderStage2(el);
+        });
+      });
+
+      el.querySelectorAll("[data-hint-q2]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-hint-q2");
+          const cur = appState.misi2.quizHintsUsed[qid] || 0;
+          if (cur < 2) {
+            appState.misi2.quizHintsUsed[qid] = cur + 1;
+            playTone(600, 0.07);
+            saveState();
+            renderStage2(el);
+          }
+        });
+      });
+
+      document.getElementById("btnCheckQuiz2").addEventListener("click", () => {
+        appState.misi2.quizChecked = true;
+        const allOk = APP_CONFIG.misi2Quiz.every(q => appState.misi2.quizAnswers[q.id] === q.correctIndex);
+        if (allOk) playSuccessChime(); else playErrorBeep();
+        saveState();
+        renderStage2(el);
+      });
+
+      document.getElementById("btnPrev2").addEventListener("click", () => goToStage(1));
+      document.getElementById("btnNext2").addEventListener("click", () => {
+        const matchDone = APP_CONFIG.misi2Matching.every(m => Boolean(appState.misi2.matching[m.id]));
+        const quizDone = APP_CONFIG.misi2Quiz.every(q => appState.misi2.quizAnswers[q.id] !== undefined);
+        if (!matchDone) {
+          return showValidation("Lengkapi semua 5 pasangan konsep pada Aktivitas A terlebih dahulu.");
+        }
+        if (!quizDone) {
+          return showValidation("Jawab semua pertanyaan pada Mini-Kuis Aktivitas B sebelum melanjutkan.");
+        }
+        markStageCompleted(2, 20);
+        goToStage(3);
+      });
+    }
+
+    /* ---------- TAHAP 3: MISI 3 - LAB MAYA ---------- */
+    function renderStage3(el) {
+      const m3 = appState.misi3;
+      const cfg = APP_CONFIG.fisika.slider;
+      const phys = computePhysics(m3.aktivitas, m3.massa, m3.ketinggian, m3.waktu);
+
+      el.innerHTML = `
+        <h1 class="section-title">Misi 3 · Lab Maya: Simulasi Perubahan Energi</h1>
+        <div class="meta-line">
+          <span>Simulasi Slider Aktivitas &amp; Lintasan 3D</span>
+          <span aria-hidden="true">·</span>
+          <span>Rekam Minimal 3 Percobaan</span>
+        </div>
+
+        <div class="grid-2 grid-lab">
+          <!-- LEFT: INTERACTIVE STAGE CANVAS -->
+          <div>
+            <div class="canvas-stage">
+              <canvas id="labCanvas" class="lab-canvas" width="660" height="310" aria-label="Simulasi Perubahan Energi Gerobak Kopi di Bengkel Jember"></canvas>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+              <button type="button" id="btnTogglePlay" class="btn btn-secondary btn-sm">${labSimState.playing ? "Jeda Animasi" : "Putar Simulasi"}</button>
+              <button type="button" id="btnSlideTest" class="btn btn-amber btn-sm">${labSimState.slideMode ? "Kembali ke Mode Slider" : "Uji Luncuran (Ep -> Ek)"}</button>
+              <button type="button" id="btnRecordData" class="btn btn-emerald">Rekam Data ke Tabel (${m3.records.length}/3 min)</button>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-box">
+                <div class="metric-label">Energi Potensial (Ep)</div>
+                <div id="liveEp" class="metric-value tabular-nums" style="color:var(--accent-blue-dark);">${fmtNum(phys.ep, 0)} J</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Energi Kinetik (Ek)</div>
+                <div id="liveEk" class="metric-value tabular-nums" style="color:var(--accent-amber-dark);">${fmtNum(phys.ek, 0)} J</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Energi Mekanik / Usaha (W)</div>
+                <div id="liveEm" class="metric-value tabular-nums" style="color:var(--accent-emerald-dark);">${fmtNum(phys.em, 0)} J</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Daya Rata-rata (P = W/t)</div>
+                <div id="liveP" class="metric-value tabular-nums">${fmtNum(phys.daya, 1)} W</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: SLIDER CONTROLS & ASSUMPTIONS -->
+          <div>
+            <div class="slider-card">
+              <div class="slider-header">
+                <label class="slider-name" for="sldAktivitas">Slider Aktivitas (Kecepatan v)</label>
+                <span id="valAktivitas" class="slider-val tabular-nums">${fmtNum(m3.aktivitas, 1)} m/s · ${getActivityLabel(m3.aktivitas)}</span>
+              </div>
+              <input id="sldAktivitas" type="range" min="${cfg.aktivitas.min}" max="${cfg.aktivitas.max}" step="${cfg.aktivitas.step}" value="${m3.aktivitas}" />
+              <div class="slider-ticks"><span>0 m/s (Diam)</span><span>5 m/s</span><span>10 m/s (Sprint)</span></div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-header">
+                <label class="slider-name" for="sldMassa">Massa Beban Karung (m)</label>
+                <span id="valMassa" class="slider-val tabular-nums">${m3.massa} kg</span>
+              </div>
+              <input id="sldMassa" type="range" min="${cfg.massa.min}" max="${cfg.massa.max}" step="${cfg.massa.step}" value="${m3.massa}" />
+              <div class="slider-ticks"><span>10 kg</span><span>45 kg</span><span>80 kg</span></div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-header">
+                <label class="slider-name" for="sldTinggi">Ketinggian Posisi (h)</label>
+                <span id="valTinggi" class="slider-val tabular-nums">${m3.ketinggian} m</span>
+              </div>
+              <input id="sldTinggi" type="range" min="${cfg.ketinggian.min}" max="${cfg.ketinggian.max}" step="${cfg.ketinggian.step}" value="${m3.ketinggian}" />
+              <div class="slider-ticks"><span>0 m (Dasar)</span><span>6 m</span><span>12 m</span></div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-header">
+                <label class="slider-name" for="sldWaktu">Waktu Aktivitas (t)</label>
+                <span id="valWaktu" class="slider-val tabular-nums">${m3.waktu} s</span>
+              </div>
+              <input id="sldWaktu" type="range" min="${cfg.waktu.min}" max="${cfg.waktu.max}" step="${cfg.waktu.step}" value="${m3.waktu}" />
+              <div class="slider-ticks"><span>2 s</span><span>11 s</span><span>20 s</span></div>
+            </div>
+
+            <div class="info-box warning" style="margin-bottom:0;font-size:0.84rem;">
+              <strong>Asumsi &amp; Keterbatasan Simulasi:</strong>
+              <ul style="margin:6px 0 0;padding-left:18px;">
+                ${APP_CONFIG.fisika.asumsiSimulasi.map(a => `<li>${escapeHtml(a)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1.5px solid var(--border-hairline);margin:20px 0;" />
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <h2 style="font-size:1.15rem;font-weight:800;">Tabel Hasil Percobaan (Data Simulasi)</h2>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Catatan: Seluruh angka di bawah adalah <strong>data simulasi</strong> berdasarkan model fisika.</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Aktivitas (v)</th>
+                <th>Massa (m)</th>
+                <th>Tinggi (h)</th>
+                <th>Waktu (t)</th>
+                <th>Ep (J)</th>
+                <th>Ek (J)</th>
+                <th>Em / Usaha W (J)</th>
+                <th>Daya P (W)</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="labTableBody">
+              ${m3.records.length === 0 ? `
+                <tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">Belum ada data terekam. Ubah slider lalu tekan <strong>"Rekam Data ke Tabel"</strong> minimal 3 kali!</td></tr>
+              ` : m3.records.map((r, i) => `
+                <tr class="${r.justAdded ? "row-flash" : ""}">
+                  <td class="tabular-nums">${i + 1}</td>
+                  <td><span class="tabular-nums">${fmtNum(r.aktivitas, 1)} m/s</span> (${escapeHtml(r.label)})</td>
+                  <td class="tabular-nums">${r.massa} kg</td>
+                  <td class="tabular-nums">${r.ketinggian} m</td>
+                  <td class="tabular-nums">${r.waktu} s</td>
+                  <td class="tabular-nums">${fmtNum(r.ep, 0)} J</td>
+                  <td class="tabular-nums">${fmtNum(r.ek, 0)} J</td>
+                  <td class="tabular-nums">${fmtNum(r.em, 0)} J</td>
+                  <td class="tabular-nums">${fmtNum(r.daya, 1)} W</td>
+                  <td><button type="button" class="btn btn-danger btn-sm" data-del-row="${i}">Hapus</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:10px;">Identifikasi Variabel &amp; Catatan Percobaan *</h2>
+        <div class="grid-2" style="gap:12px;">
+          <div class="field-group">
+            <label class="field-label" for="inpVarBebas">Variabel Bebas (yang kamu ubah) *</label>
+            <input id="inpVarBebas" class="input-ctrl" type="text" placeholder="Contoh: Kecepatan aktivitas (v) / Ketinggian (h)" value="${escapeHtml(m3.varBebas)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inpVarTerikat">Variabel Terikat (hasil yang diukur) *</label>
+            <input id="inpVarTerikat" class="input-ctrl" type="text" placeholder="Contoh: Energi Kinetik (Ek), Ep, Em, dan Daya (P)" value="${escapeHtml(m3.varTerikat)}" />
+          </div>
+        </div>
+        <div class="grid-2" style="gap:12px;">
+          <div class="field-group">
+            <label class="field-label" for="inpVarKontrol">Variabel Kontrol (yang dibuat tetap) *</label>
+            <input id="inpVarKontrol" class="input-ctrl" type="text" placeholder="Contoh: Percepatan gravitasi g = 10 m/s² atau massa beban" value="${escapeHtml(m3.varKontrol)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inpCatatanLab">Catatan Pengamatan *</label>
+            <input id="inpCatatanLab" class="input-ctrl" type="text" placeholder="Contoh: Saat slider aktivitas dinaikkan, Ek naik tajam..." value="${escapeHtml(m3.catatanLab)}" />
+          </div>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev3">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btnNext3">Lanjut ke Olah Data (Misi 4) →</button>
+        </div>
+      `;
+
+      // Bind sliders
+      const syncSlider = (id, key, valId, fmtFn) => {
+        document.getElementById(id).addEventListener("input", e => {
+          appState.misi3[key] = Number(e.target.value);
+          labSimState.slideMode = false;
+          labSimState.slideProgress = 0;
+          document.getElementById(valId).textContent = fmtFn(appState.misi3[key]);
+          saveState();
+        });
+      };
+      syncSlider("sldAktivitas", "aktivitas", "valAktivitas", v => `${fmtNum(v, 1)} m/s · ${getActivityLabel(v)}`);
+      syncSlider("sldMassa", "massa", "valMassa", v => `${v} kg`);
+      syncSlider("sldTinggi", "ketinggian", "valTinggi", v => `${v} m`);
+      syncSlider("sldWaktu", "waktu", "valWaktu", v => `${v} s`);
+
+      document.getElementById("btnTogglePlay").addEventListener("click", () => {
+        labSimState.playing = !labSimState.playing;
+        document.getElementById("btnTogglePlay").textContent = labSimState.playing ? "Jeda Animasi" : "Putar Simulasi";
+      });
+
+      document.getElementById("btnSlideTest").addEventListener("click", () => {
+        if (appState.misi3.ketinggian <= 0 && !labSimState.slideMode) {
+          return showValidation("Naikkan Ketinggian (h > 0 m) terlebih dahulu untuk menguji luncuran turun dari Ep ke Ek!");
+        }
+        labSimState.slideMode = !labSimState.slideMode;
+        labSimState.slideProgress = 0;
+        labSimState.playing = true;
+        playTone(580, 0.08);
+        document.getElementById("btnSlideTest").textContent = labSimState.slideMode ? "Kembali ke Mode Slider" : "Uji Luncuran (Ep -> Ek)";
+        document.getElementById("btnTogglePlay").textContent = "Jeda Animasi";
+      });
+
+      document.getElementById("btnRecordData").addEventListener("click", () => {
+        const { aktivitas, massa, ketinggian, waktu } = appState.misi3;
+        const physNow = computePhysics(aktivitas, massa, ketinggian, waktu);
+        appState.misi3.records.forEach(r => delete r.justAdded);
+        appState.misi3.records.push({
+          aktivitas,
+          label: getActivityLabel(aktivitas),
+          massa,
+          ketinggian,
+          waktu,
+          ep: physNow.ep,
+          ek: physNow.ek,
+          em: physNow.em,
+          daya: physNow.daya,
+          justAdded: true
+        });
+        playRecordBeep();
+        saveState();
+        renderStage3(el);
+      });
+
+      el.querySelectorAll("[data-del-row]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-del-row"));
+          appState.misi3.records.splice(idx, 1);
+          saveState();
+          renderStage3(el);
+        });
+      });
+
+      ["inpVarBebas", "inpVarTerikat", "inpVarKontrol", "inpCatatanLab"].forEach((id, i) => {
+        const keys = ["varBebas", "varTerikat", "varKontrol", "catatanLab"];
+        document.getElementById(id).addEventListener("input", e => {
+          appState.misi3[keys[i]] = e.target.value;
+          saveState();
+        });
+      });
+
+      document.getElementById("btnPrev3").addEventListener("click", () => goToStage(2));
+      document.getElementById("btnNext3").addEventListener("click", () => {
+        if (appState.misi3.records.length < 3) {
+          return showValidation(`Kamu baru merekam ${appState.misi3.records.length} percobaan. Rekam minimal 3 Data Simulasi dengan variasi slider!`);
+        }
+        if (appState.misi3.varBebas.trim().length < 3 || appState.misi3.varTerikat.trim().length < 3 || appState.misi3.varKontrol.trim().length < 3) {
+          return showValidation("Lengkapi isian Variabel Bebas, Variabel Terikat, dan Variabel Kontrol.");
+        }
+        if (appState.misi3.catatanLab.trim().length < 8) {
+          return showValidation("Tuliskan catatan pengamatan percobaanmu minimal 8 karakter.");
+        }
+        appState.misi3.records.forEach(r => delete r.justAdded);
+        markStageCompleted(3, 25);
+        goToStage(4);
+      });
+
+      startLabAnimation();
+    }
+
+    /* ---------- TAHAP 4: MISI 4 - OLAH DATA (MATEMATIKA) ---------- */
+    function renderStage4(el) {
+      const m4 = appState.misi4;
+      const records = appState.misi3.records;
+      const firstRec = records[0];
+      const maxEm = records.length ? Math.max(...records.map(r => r.em)) : 0;
+      const maxP = records.length ? Math.max(...records.map(r => r.daya)) : 0;
+
+      el.innerHTML = `
+        <h1 class="section-title">Misi 4 · Olah Data (Matematika)</h1>
+        <div class="meta-line">
+          <span>Grafik Otomatis Data Simulasi</span>
+          <span aria-hidden="true">·</span>
+          <span>Analisis Pola &amp; Numerasi</span>
+        </div>
+
+        <div class="canvas-stage" style="padding:10px;margin-bottom:16px;">
+          <canvas id="dataChartCanvas" width="760" height="320" style="width:100%;height:auto;display:block;" aria-label="Grafik batang perbandingan energi potensial, kinetik, dan mekanik dari data simulasi"></canvas>
+        </div>
+
+        <div class="metric-grid" style="margin-bottom:18px;">
+          <div class="metric-box">
+            <div class="metric-label">Jumlah Percobaan</div>
+            <div class="metric-value tabular-nums">${records.length} Data</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Usaha/Em Tertinggi</div>
+            <div class="metric-value tabular-nums">${fmtNum(maxEm, 0)} J</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Daya Tertinggi</div>
+            <div class="metric-value tabular-nums">${fmtNum(maxP, 1)} W</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Status Grafik</div>
+            <div class="metric-value" style="font-size:0.95rem;color:var(--accent-emerald-dark);">Siap Masuk PDF</div>
+          </div>
+        </div>
+
+        ${firstRec ? `
+          <div class="info-box">
+            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:6px;">Latihan Hitung dari Data Percobaan 1 Milikmu</h2>
+            <p style="margin:0 0 10px;">
+              Pada <strong>Percobaan 1</strong>, tercatat Ep = <span class="tabular-nums">${fmtNum(firstRec.ep, 0)} J</span> dan Ek = <span class="tabular-nums">${fmtNum(firstRec.ek, 0)} J</span>. Hitunglah total Energi Mekanik (Em = Ep + Ek) pada Percobaan 1 (dalam Joule):
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <input id="inpCekEm" class="input-ctrl tabular-nums" type="number" style="max-width:220px;" placeholder="Masukkan angka Joule" value="${escapeHtml(m4.cekHitungEm)}" />
+              <button type="button" id="btnCekEm" class="btn btn-secondary">Periksa Hitungan</button>
+            </div>
+            ${m4.cekHitungChecked ? `
+              <p style="margin:8px 0 0;font-weight:700;color:${Math.abs(Number(m4.cekHitungEm) - firstRec.em) <= 2 ? "var(--accent-emerald-dark)" : "var(--accent-red)"};">
+                ${Math.abs(Number(m4.cekHitungEm) - firstRec.em) <= 2
+                  ? `✓ Tepat! Em = ${fmtNum(firstRec.ep, 0)} + ${fmtNum(firstRec.ek, 0)} = ${fmtNum(firstRec.em, 0)} Joule.`
+                  : `✕ Belum tepat. Jumlahkan Ep (${fmtNum(firstRec.ep, 0)}) + Ek (${fmtNum(firstRec.ek, 0)}) = ${fmtNum(firstRec.em, 0)} Joule.`}
+              </p>
+            ` : ""}
+          </div>
+        ` : ""}
+
+        <div class="field-group">
+          <label class="field-label" for="inpInterpretasi">Interpretasi Pola Data &amp; Grafik *</label>
+          <span class="field-hint">Jelaskan bagaimana perubahan Aktivitas (v), Ketinggian (h), dan Waktu (t) memengaruhi besar Ep, Ek, Em, dan Daya (P) berdasarkan grafikmu!</span>
+          <textarea id="inpInterpretasi" class="textarea-ctrl" placeholder="Berdasarkan grafik di atas, saya menemukan pola bahwa...">${escapeHtml(m4.interpretasi)}</textarea>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev4">← Kembali ke Lab Maya</button>
+          <button type="button" class="btn btn-primary" id="btnNext4">Lanjut ke Rancang Solusi (Misi 5) →</button>
+        </div>
+      `;
+
+      drawDataChart();
+
+      const inpCek = document.getElementById("inpCekEm");
+      if (inpCek) {
+        inpCek.addEventListener("input", e => {
+          appState.misi4.cekHitungEm = e.target.value;
+          appState.misi4.cekHitungChecked = false;
+          saveState();
+        });
+        document.getElementById("btnCekEm").addEventListener("click", () => {
+          appState.misi4.cekHitungChecked = true;
+          if (firstRec && Math.abs(Number(appState.misi4.cekHitungEm) - firstRec.em) <= 2) {
+            playSuccessChime();
+          } else {
+            playErrorBeep();
+          }
+          saveState();
+          renderStage4(el);
+        });
+      }
+
+      document.getElementById("inpInterpretasi").addEventListener("input", e => {
+        appState.misi4.interpretasi = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("btnPrev4").addEventListener("click", () => goToStage(3));
+      document.getElementById("btnNext4").addEventListener("click", () => {
+        if (appState.misi4.interpretasi.trim().length < 15) {
+          return showValidation("Tuliskan interpretasi pola data berdasarkan grafik minimal 15 karakter.");
+        }
+        markStageCompleted(4, 20);
+        goToStage(5);
+      });
+    }
+
+    /* ---------- TAHAP 5: MISI 5 - RANCANG SOLUSI (REKAYASA PESAWAT SEDERHANA) ---------- */
+    function renderStage5(el) {
+      const m5 = appState.misi5;
+      const beratBeban = 600; // N (60 kg x 10 m/s^2)
+      const tinggiTruk = 1.5; // m
+      const usahaAngkat = beratBeban * tinggiTruk; // 900 J
+
+      let km = 1;
+      let paramLabel = "";
+      if (m5.alatDipilih === "bidang_miring") {
+        km = m5.panjangPapan / tinggiTruk;
+        paramLabel = `Panjang Papan Miring s = ${fmtNum(m5.panjangPapan, 1)} m (Tinggi bak h = 1,5 m)`;
+      } else if (m5.alatDipilih === "katrol_majemuk") {
+        km = m5.jumlahKatrol;
+        paramLabel = `Jumlah Tali Penahan Beban n = ${m5.jumlahKatrol} tali`;
+      } else if (m5.alatDipilih === "tuas") {
+        km = m5.lenganKuasa / 0.8;
+        paramLabel = `Lengan Kuasa lk = ${fmtNum(m5.lenganKuasa, 1)} m (Lengan Beban lb = 0,8 m)`;
+      } else {
+        km = 1.0;
+        paramLabel = `Katrol Tetap Tunggal (hanya mengubah arah gaya tarik ke bawah)`;
+      }
+
+      const gayaKuasa = beratBeban / km;
+      const memenuhiSyarat = gayaKuasa <= 200;
+
+      el.innerHTML = `
+        <h1 class="section-title">Misi 5 · Rancang Solusi Rekayasa</h1>
+        <div class="meta-line">
+          <span>Penerapan Pesawat Sederhana &amp; Energi Terbarukan</span>
+          <span aria-hidden="true">·</span>
+          <span>Target Gaya Kuasa ≤ 200 N</span>
+        </div>
+
+        <div class="info-box">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:6px;">Tantangan Bengkel Karya Jember</h2>
+          <p style="margin:0;">
+            Tim harus menaikkan peti biji kopi bermassa <strong>60 kg</strong> (berat <strong>w = 600 N</strong>) ke bak truk setinggi <strong>h = 1,5 meter</strong>. Tenaga dorong/tarik aman pekerja maksimal <strong>200 N</strong>. Rancanglah pesawat sederhana agar pekerjaan menjadi ringan (KM ≥ 3) serta pilih energi terbarukan untuk lampu &amp; pengering gudang!
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="selAlat">1. Pilih Jenis Pesawat Sederhana *</label>
+              <select id="selAlat" class="select-ctrl">
+                <option value="bidang_miring" ${m5.alatDipilih === "bidang_miring" ? "selected" : ""}>Bidang Miring (Papan Tanjakan)</option>
+                <option value="katrol_majemuk" ${m5.alatDipilih === "katrol_majemuk" ? "selected" : ""}>Katrol Majemuk (Takal)</option>
+                <option value="tuas" ${m5.alatDipilih === "tuas" ? "selected" : ""}>Pengungkit / Tuas</option>
+                <option value="katrol_tetap" ${m5.alatDipilih === "katrol_tetap" ? "selected" : ""}>Katrol Tetap Tunggal</option>
+              </select>
+            </div>
+
+            ${m5.alatDipilih === "bidang_miring" ? `
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label class="slider-name" for="sldPapan">Atur Panjang Papan Bidang Miring (s)</label>
+                  <span class="slider-val tabular-nums">${fmtNum(m5.panjangPapan, 1)} m</span>
+                </div>
+                <input id="sldPapan" type="range" min="1.5" max="6.0" step="0.5" value="${m5.panjangPapan}" />
+                <div class="slider-ticks"><span>1,5 m (Curam)</span><span>3,5 m</span><span>6,0 m (Landai)</span></div>
+              </div>
+            ` : m5.alatDipilih === "katrol_majemuk" ? `
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label class="slider-name" for="sldKatrol">Atur Jumlah Tali Penahan Beban (n)</label>
+                  <span class="slider-val tabular-nums">${m5.jumlahKatrol} tali</span>
+                </div>
+                <input id="sldKatrol" type="range" min="2" max="5" step="1" value="${m5.jumlahKatrol}" />
+                <div class="slider-ticks"><span>2 tali</span><span>3 tali</span><span>5 tali</span></div>
+              </div>
+            ` : m5.alatDipilih === "tuas" ? `
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label class="slider-name" for="sldTuas">Atur Panjang Lengan Kuasa (lk)</label>
+                  <span class="slider-val tabular-nums">${fmtNum(m5.lenganKuasa, 1)} m</span>
+                </div>
+                <input id="sldTuas" type="range" min="0.8" max="4.0" step="0.2" value="${m5.lenganKuasa}" />
+                <div class="slider-ticks"><span>0,8 m</span><span>2,4 m</span><span>4,0 m</span></div>
+              </div>
+            ` : ""}
+
+            <div class="field-group">
+              <label class="field-label" for="selEnergi">2. Pilih Sumber Energi Terbarukan Gudang Jember *</label>
+              <select id="selEnergi" class="select-ctrl">
+                <option value="mikrohidro" ${m5.energiTerbarukan === "mikrohidro" ? "selected" : ""}>PLTMH (Mikrohidro aliran sungai lereng Argopuro)</option>
+                <option value="surya" ${m5.energiTerbarukan === "surya" ? "selected" : ""}>PLTS (Panel Surya di atap gudang kopi)</option>
+                <option value="biomassa" ${m5.energiTerbarukan === "biomassa" ? "selected" : ""}>Biomassa (Pemanfaatan limbah kulit kopi kering)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <!-- Live Engineering Visual SVG -->
+            <div class="info-box" style="background:#FFFFFF;text-align:center;">
+              <svg viewBox="0 0 320 155" width="100%" style="max-width:340px;" aria-label="Skema pesawat sederhana pilihanmu">
+                <rect x="0" y="130" width="320" height="25" fill="#E2E8F0"/>
+                ${m5.alatDipilih === "bidang_miring" ? `
+                  <rect x="235" y="75" width="75" height="55" rx="6" fill="#0284C7"/>
+                  <text x="272" y="106" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Bak 1,5m</text>
+                  <polygon points="${235 - Math.min(205, m5.panjangPapan * 34)},130 235,130 235,75" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+                  <rect x="${235 - Math.min(185, m5.panjangPapan * 25)}" y="86" width="34" height="24" rx="4" fill="#B45309" transform="rotate(-14 ${235 - Math.min(185, m5.panjangPapan * 25)} 98)"/>
+                ` : m5.alatDipilih === "katrol_majemuk" || m5.alatDipilih === "katrol_tetap" ? `
+                  <rect x="80" y="14" width="160" height="10" rx="4" fill="#475569"/>
+                  <circle cx="160" cy="40" r="14" fill="#0284C7" stroke="#0F172A" stroke-width="2"/>
+                  ${m5.alatDipilih === "katrol_majemuk" ? `<circle cx="160" cy="82" r="12" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>` : ""}
+                  <line x1="148" y1="24" x2="148" y2="95" stroke="#334155" stroke-width="2"/>
+                  <line x1="172" y1="40" x2="215" y2="105" stroke="#EA580C" stroke-width="2.5"/>
+                  <rect x="138" y="96" width="44" height="30" rx="5" fill="#B45309"/>
+                  <text x="160" y="115" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">600 N</text>
+                ` : `
+                  <polygon points="105,130 120,104 135,130" fill="#475569"/>
+                  <line x1="55" y1="112" x2="${120 + Math.min(165, m5.lenganKuasa * 40)}" y2="92" stroke="#D97706" stroke-width="7" stroke-linecap="round"/>
+                  <rect x="50" y="84" width="34" height="26" rx="4" fill="#B45309"/>
+                  <text x="67" y="100" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">600N</text>
+                `}
+              </svg>
+              <p style="font-size:0.84rem;color:var(--text-secondary);margin:6px 0 10px;">${escapeHtml(paramLabel)}</p>
+              <div class="metric-grid" style="grid-template-columns:1fr 1fr 1fr;">
+                <div class="metric-box">
+                  <div class="metric-label">Keuntungan (KM)</div>
+                  <div class="metric-value tabular-nums">${fmtNum(km, 2)}×</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">Gaya Kuasa (Fk)</div>
+                  <div class="metric-value tabular-nums" style="color:${memenuhiSyarat ? "var(--accent-emerald-dark)" : "var(--accent-red)"};">${fmtNum(gayaKuasa, 1)} N</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">Usaha Total (W)</div>
+                  <div class="metric-value tabular-nums">${usahaAngkat} J</div>
+                </div>
+              </div>
+              <div class="info-box ${memenuhiSyarat ? "success" : "error"}" style="margin-top:10px;margin-bottom:0;text-align:left;font-size:0.875rem;">
+                ${memenuhiSyarat
+                  ? `✓ Memenuhi Syarat! Gaya pekerja (${fmtNum(gayaKuasa, 1)} N ≤ 200 N) cukup ringan, dengan Usaha tetap 900 J.`
+                  : `✕ Belum memenuhi syarat (gaya > 200 N). Ubah jenis alat atau perbesar ukuran agar KM ≥ 3!`}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px;">
+          <label class="field-label" for="inpAlasan5">3. Alasan Ilmiah Rancangan &amp; Sumber Energi *</label>
+          <span class="field-hint">Mengapa pesawat sederhana pilihanmu membuat beban terasa lebih ringan padahal usaha totalnya tetap 900 J? Dan mengapa energi terbarukan pilihanmu cocok untuk Jember?</span>
+          <textarea id="inpAlasan5" class="textarea-ctrl" placeholder="Alasan rancangan saya adalah...">${escapeHtml(m5.alasanDesain)}</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inpPrediksi5">4. Prediksi Hasil Penerapan di Lapangan *</label>
+          <textarea id="inpPrediksi5" class="textarea-ctrl" placeholder="Jika rancangan ini diterapkan di gudang kopi Jember, maka...">${escapeHtml(m5.prediksiHasil)}</textarea>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev5">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btnNext5">Lanjut ke Simpulan (Misi 6) →</button>
+        </div>
+      `;
+
+      document.getElementById("selAlat").addEventListener("change", e => {
+        appState.misi5.alatDipilih = e.target.value;
+        playTone(500, 0.06);
+        saveState();
+        renderStage5(el);
+      });
+      document.getElementById("selEnergi").addEventListener("change", e => {
+        appState.misi5.energiTerbarukan = e.target.value;
+        saveState();
+      });
+
+      const bindRange5 = (id, key) => {
+        const node = document.getElementById(id);
+        if (node) {
+          node.addEventListener("input", e => {
+            appState.misi5[key] = Number(e.target.value);
+            saveState();
+            renderStage5(el);
+          });
+        }
+      };
+      bindRange5("sldPapan", "panjangPapan");
+      bindRange5("sldKatrol", "jumlahKatrol");
+      bindRange5("sldTuas", "lenganKuasa");
+
+      document.getElementById("inpAlasan5").addEventListener("input", e => {
+        appState.misi5.alasanDesain = e.target.value;
+        saveState();
+      });
+      document.getElementById("inpPrediksi5").addEventListener("input", e => {
+        appState.misi5.prediksiHasil = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("btnPrev5").addEventListener("click", () => goToStage(4));
+      document.getElementById("btnNext5").addEventListener("click", () => {
+        if (!memenuhiSyarat) {
+          return showValidation("Rancangan pesawat sederhanamu belum memenuhi syarat aman (Gaya Kuasa harus ≤ 200 N / KM ≥ 3). Sesuaikan alat atau parameternya!");
+        }
+        if (appState.misi5.alasanDesain.trim().length < 15) {
+          return showValidation("Tuliskan alasan ilmiah rancangan minimal 15 karakter.");
+        }
+        if (appState.misi5.prediksiHasil.trim().length < 10) {
+          return showValidation("Tuliskan prediksi hasil penerapan minimal 10 karakter.");
+        }
+        markStageCompleted(5, 25);
+        goToStage(6);
+      });
+    }
+
+    /* ---------- TAHAP 6: MISI 6 - SIMPULKAN & REFLEKSI ---------- */
+    function renderStage6(el) {
+      const m6 = appState.misi6;
+      el.innerHTML = `
+        <h1 class="section-title">Misi 6 · Simpulkan &amp; Refleksi</h1>
+        <div class="meta-line">
+          <span>Evaluasi Hipotesis Awal</span>
+          <span aria-hidden="true">·</span>
+          <span>Keterkaitan Kehidupan Sehari-hari</span>
+        </div>
+
+        <div class="info-box">
+          <strong>Mengingat Dugaan Awalmu di Misi 1:</strong>
+          <p style="margin:6px 0 0;color:var(--text-secondary);">"${escapeHtml(appState.misi1.hipotesis)}"</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inpKesimpulan6">1. Kesimpulan Terhadap Dugaan Awal &amp; Hasil Lab Maya *</label>
+          <span class="field-hint">Apakah dugaan awalmu terbukti? Jelaskan hubungan Usaha, Daya, Ep, Ek, dan kekekalan energi berdasarkan percobaan!</span>
+          <textarea id="inpKesimpulan6" class="textarea-ctrl" placeholder="Berdasarkan percobaan Lab Maya, dugaan awal saya...">${escapeHtml(m6.kesimpulanHipotesis)}</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inpHarian6">2. Contoh Penerapan di Rumah / Lingkungan Jember *</label>
+          <span class="field-hint">Sebutkan 1 contoh nyata Usaha/Energi/Pesawat Sederhana yang sering kamu temui di rumah, sekolah (SMPN 10 Jember), atau lingkungan sekitar!</span>
+          <textarea id="inpHarian6" class="textarea-ctrl" placeholder="Contoh di sekitar saya adalah...">${escapeHtml(m6.kaitanHarian)}</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="selPaham6">3. Tingkat Pemahamanmu Saat Ini</label>
+          <select id="selPaham6" class="select-ctrl">
+            <option value="sangat_paham" ${m6.pemahamanDiri === "sangat_paham" ? "selected" : ""}>Sangat Paham dan Siap Mengerjakan Evaluasi</option>
+            <option value="paham" ${m6.pemahamanDiri === "paham" ? "selected" : ""}>Cukup Paham Konsep Utama</option>
+            <option value="perlu_latihan" ${m6.pemahamanDiri === "perlu_latihan" ? "selected" : ""}>Masih Perlu Latihan Hitungan Rumus</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inpRefleksi6">4. Refleksi Diri Siswa *</label>
+          <span class="field-hint">Hal apa yang paling berkesan dari misi ini dan hal apa yang masih ingin kamu pelajari lebih lanjut?</span>
+          <textarea id="inpRefleksi6" class="textarea-ctrl" placeholder="Hari ini saya belajar bahwa...">${escapeHtml(m6.refleksi)}</textarea>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev6">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btnNext6">Lanjut ke Evaluasi Akhir (Misi 7) →</button>
+        </div>
+      `;
+
+      document.getElementById("inpKesimpulan6").addEventListener("input", e => { appState.misi6.kesimpulanHipotesis = e.target.value; saveState(); });
+      document.getElementById("inpHarian6").addEventListener("input", e => { appState.misi6.kaitanHarian = e.target.value; saveState(); });
+      document.getElementById("selPaham6").addEventListener("change", e => { appState.misi6.pemahamanDiri = e.target.value; saveState(); });
+      document.getElementById("inpRefleksi6").addEventListener("input", e => { appState.misi6.refleksi = e.target.value; saveState(); });
+
+      document.getElementById("btnPrev6").addEventListener("click", () => goToStage(5));
+      document.getElementById("btnNext6").addEventListener("click", () => {
+        if (appState.misi6.kesimpulanHipotesis.trim().length < 15) {
+          return showValidation("Tuliskan kesimpulan terhadap hipotesis minimal 15 karakter.");
+        }
+        if (appState.misi6.kaitanHarian.trim().length < 10) {
+          return showValidation("Tuliskan contoh penerapan di kehidupan sehari-hari minimal 10 karakter.");
+        }
+        if (appState.misi6.refleksi.trim().length < 10) {
+          return showValidation("Tuliskan refleksi belajarmu minimal 10 karakter.");
+        }
+        markStageCompleted(6, 20);
+        goToStage(7);
+      });
+    }
+
+    /* ---------- TAHAP 7: MISI 7 - EVALUASI AKHIR ---------- */
+    function renderStage7(el) {
+      const m7 = appState.misi7;
+      el.innerHTML = `
+        <h1 class="section-title">Misi 7 · Evaluasi Akhir</h1>
+        <div class="meta-line">
+          <span>5 Soal Pemahaman &amp; Hitungan</span>
+          <span aria-hidden="true">·</span>
+          <span>Umpan Balik Pembahasan Otomatis</span>
+        </div>
+
+        ${APP_CONFIG.misi7Evaluasi.map(q => {
+          const chosen = m7.answers[q.id];
+          const hintLvl = m7.hintsUsed[q.id] || 0;
+          const isSubmitted = m7.submitted;
+          const isOk = chosen === q.correctIndex;
+          return `
+            <div class="info-box" style="background:#FFFFFF;margin-bottom:16px;">
+              <p style="font-weight:700;margin-top:0;">${escapeHtml(q.question)}</p>
+              <div class="choice-list">
+                ${q.options.map((opt, idx) => {
+                  let cls = chosen === idx ? "selected" : "";
+                  if (isSubmitted) {
+                    if (idx === q.correctIndex) cls = "correct";
+                    else if (chosen === idx) cls = "wrong";
+                  }
+                  return `
+                    <button type="button" class="choice-item ${cls}" ${isSubmitted ? "disabled" : ""} data-ev-q="${q.id}" data-ev-opt="${idx}">
+                      <span class="choice-letter">${String.fromCharCode(65 + idx)}</span>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              ${!isSubmitted ? `
+                <div style="margin-top:10px;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-ev-hint="${q.id}">
+                    ${hintLvl === 0 ? "Minta Petunjuk 1" : hintLvl === 1 ? "Minta Petunjuk 2" : "Petunjuk Terbuka"}
+                  </button>
+                </div>
+                ${hintLvl >= 1 ? `<p style="margin:8px 0 0;font-size:0.875rem;color:var(--accent-blue-dark);"><strong>Petunjuk 1:</strong> ${escapeHtml(q.hint1)}</p>` : ""}
+                ${hintLvl >= 2 ? `<p style="margin:4px 0 0;font-size:0.875rem;color:var(--accent-amber-dark);"><strong>Petunjuk 2:</strong> ${escapeHtml(q.hint2)}</p>` : ""}
+              ` : `
+                <div class="info-box ${isOk ? "success" : "warning"}" style="margin-top:12px;margin-bottom:0;">
+                  <strong>${isOk ? "✓ Jawabanmu Benar (+20 poin)" : "✕ Jawabanmu Belum Tepat"}</strong><br/>
+                  ${escapeHtml(q.explanation)}
+                </div>
+              `}
+            </div>
+          `;
+        }).join("")}
+
+        ${m7.submitted ? `
+          <div class="info-box success" style="font-size:1.05rem;">
+            <strong>Skor Evaluasi Akhirmu: <span class="tabular-nums">${m7.score} / 100</span></strong>
+          </div>
+        ` : `
+          <div style="margin-top:10px;">
+            <button type="button" id="btnSubmitEval" class="btn btn-emerald">Kirim &amp; Nilai Evaluasi</button>
+          </div>
+        `}
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev7">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btnNext7" ${!m7.submitted ? "disabled" : ""}>Lihat Rekap &amp; Unduh PDF →</button>
+        </div>
+      `;
+
+      el.querySelectorAll("[data-ev-q]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (appState.misi7.submitted) return;
+          const qid = btn.getAttribute("data-ev-q");
+          const opt = Number(btn.getAttribute("data-ev-opt"));
+          appState.misi7.answers[qid] = opt;
+          playTone(520, 0.05);
+          saveState();
+          renderStage7(el);
+        });
+      });
+
+      el.querySelectorAll("[data-ev-hint]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-ev-hint");
+          const cur = appState.misi7.hintsUsed[qid] || 0;
+          if (cur < 2) {
+            appState.misi7.hintsUsed[qid] = cur + 1;
+            playTone(600, 0.07);
+            saveState();
+            renderStage7(el);
+          }
+        });
+      });
+
+      const btnSub = document.getElementById("btnSubmitEval");
+      if (btnSub) {
+        btnSub.addEventListener("click", () => {
+          const allAnswered = APP_CONFIG.misi7Evaluasi.every(q => appState.misi7.answers[q.id] !== undefined);
+          if (!allAnswered) {
+            return showValidation("Jawab seluruh 5 soal evaluasi sebelum mengirim nilai.");
+          }
+          let correctCount = 0;
+          APP_CONFIG.misi7Evaluasi.forEach(q => {
+            if (appState.misi7.answers[q.id] === q.correctIndex) correctCount++;
+          });
+          const score = correctCount * 20;
+          appState.misi7.score = score;
+          appState.misi7.submitted = true;
+          appState.points += Math.round(score / 2);
+          markStageCompleted(7, 30);
+          saveState();
+          renderStage7(el);
+        });
+      }
+
+      document.getElementById("btnPrev7").addEventListener("click", () => goToStage(6));
+      document.getElementById("btnNext7").addEventListener("click", () => {
+        if (!appState.misi7.submitted) return;
+        markStageCompleted(8, 10);
+        goToStage(8);
+      });
+    }
+
+    /* ---------- TAHAP 8: REKAP, LENCANA, RUJUKAN & EKSPOR PDF ---------- */
+    function renderStage8(el) {
+      const level = getMechanicLevel();
+      const unlockedCount = appState.completedStages.length;
+
+      el.innerHTML = `
+        <h1 class="section-title">Rekap Hasil Belajar, Lencana &amp; Unduh PDF</h1>
+        <div class="meta-line">
+          <span>${escapeHtml(appState.identitas.nama)} (${escapeHtml(appState.identitas.kelas)} · Absen ${escapeHtml(appState.identitas.absen)})</span>
+          <span aria-hidden="true">·</span>
+          <span>${escapeHtml(APP_CONFIG.sekolah)}</span>
+        </div>
+
+        <div class="metric-grid" style="margin-bottom:20px;">
+          <div class="metric-box">
+            <div class="metric-label">Level Akhir</div>
+            <div class="metric-value" style="font-size:0.95rem;color:var(--accent-blue-dark);">${escapeHtml(level)}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Skor Evaluasi</div>
+            <div class="metric-value tabular-nums" style="color:var(--accent-emerald-dark);">${appState.misi7.score} / 100</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Poin &amp; Bintang</div>
+            <div class="metric-value tabular-nums">${appState.points} pts · ${appState.stars} ★</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Lencana Terbuka</div>
+            <div class="metric-value tabular-nums">${Math.min(8, unlockedCount)} / 8</div>
+          </div>
+        </div>
+
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:10px;">Koleksi Lencana Misi</h2>
+        <div class="badge-grid" style="margin-bottom:22px;">
+          ${APP_CONFIG.badges.map(b => {
+            const isUnlocked = appState.completedStages.includes(b.id);
+            return `
+              <div class="badge-card ${isUnlocked ? "unlocked" : "locked"}">
+                <div style="font-size:1.5rem;margin-bottom:4px;" aria-hidden="true">${isUnlocked ? "★" : "○"}</div>
+                <div style="font-weight:800;font-size:0.92rem;color:var(--text-primary);">${escapeHtml(b.name)}</div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:4px;">${escapeHtml(b.desc)}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Hidden chart canvas offscreen agar siap diekspor ke PDF bahkan jika langsung dari stage 8 -->
+        <div style="position:absolute;left:-9999px;top:-9999px;visibility:hidden;" aria-hidden="true">
+          <canvas id="dataChartCanvas" width="760" height="320"></canvas>
+        </div>
+
+        <div class="info-box success" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div>
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:4px;">Unduh Laporan LKPD Resmi (PDF)</h2>
+            <p style="margin:0;font-size:0.9rem;">Berisi identitas, seluruh jawaban Misi 1–7, tabel Data Simulasi, grafik Lab Maya, skor, dan lencana.</p>
+          </div>
+          <button type="button" id="btnDownloadPDF" class="btn btn-emerald">Unduh LKPD PDF</button>
+        </div>
+
+        <div class="info-box" style="margin-top:18px;">
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:6px;">Fakta Sains &amp; Sumber Rujukan</h3>
+          <ul style="margin:0;padding-left:20px;font-size:0.875rem;color:var(--text-secondary);">
+            ${APP_CONFIG.sumberRujukan.map(s => `<li style="margin-bottom:4px;">${escapeHtml(s)}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div id="stageValidation" class="validation-msg hidden" role="alert"></div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrev8">← Kembali ke Evaluasi</button>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Serahkan file PDF hasil unduhan kepada guru IPA-mu.</span>
+        </div>
+      `;
+
+      drawDataChart();
+
+      document.getElementById("btnPrev8").addEventListener("click", () => goToStage(7));
+      document.getElementById("btnDownloadPDF").addEventListener("click", generateAndDownloadPDF);
+    }
+
+    /* ============================================================================
+       EKSPOR PDF DENGAN JSPDF + JSPDF-AUTOTABLE
+       ============================================================================ */
+    function cleanPdfText(str) {
+      return String(str || "-")
+        .replace(/[^\x20-\x7E\u00C0-\u024F\n]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function generateAndDownloadPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        return showValidation("Library jsPDF belum termuat. Pastikan perangkat memiliki akses internet saat pertama kali memuat halaman atau segarkan halaman.");
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const contentW = pageW - margin * 2;
+      let y = 16;
+
+      function ensureSpace(needed) {
+        if (y + needed > pageH - 16) {
+          doc.addPage();
+          y = 16;
+        }
+      }
+
+      function addHeading(text) {
+        ensureSpace(14);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(2, 132, 199);
+        doc.text(cleanPdfText(text), margin, y);
+        y += 2;
+        doc.setDrawColor(216, 225, 238);
+        doc.line(margin, y, pageW - margin, y);
+        y += 6;
+      }
+
+      function addQA(label, answer) {
+        ensureSpace(14);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text(cleanPdfText(label), margin, y);
+        y += 4.5;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
+        doc.setTextColor(51, 65, 85);
+        const lines = doc.splitTextToSize(cleanPdfText(answer || "-"), contentW);
+        lines.forEach(line => {
+          ensureSpace(5);
+          doc.text(line, margin, y);
+          y += 4.5;
+        });
+        y += 2.5;
+      }
+
+      // Header Banner
+      doc.setFillColor(2, 132, 199);
+      doc.rect(0, 0, pageW, 28, "F");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(14);
+      doc.setTextColor(255, 255, 255);
+      doc.text("LEMBAR KERJA PESERTA DIDIK (LKPD) DIGITAL", margin, 11);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text(`${cleanPdfText(APP_CONFIG.sekolah)} - ${cleanPdfText(APP_CONFIG.topik)}`, margin, 18);
+      doc.setFontSize(8.5);
+      doc.text(`Dicetak pada: ${cleanPdfText(getTodayIndo())}`, margin, 24);
+      y = 36;
+
+      // Identitas & Tujuan Pembelajaran
+      addHeading("Identitas Siswa & Tujuan Pembelajaran");
+      addQA("Identitas", `Nama: ${appState.identitas.nama} | Kelas: ${appState.identitas.kelas} | Absen: ${appState.identitas.absen} | Tanggal: ${appState.identitas.tanggal}`);
+      addQA("Tujuan Pembelajaran", APP_CONFIG.tujuanPembelajaran.join(" "));
+
+      // Misi 1
+      addHeading("Misi 1 - Temukan Masalah");
+      addQA("Pertanyaan Penyelidikan Siswa", appState.misi1.pertanyaanSiswa);
+      addQA("Prediksi Awal Perubahan Energi", appState.misi1.prediksiArah);
+      addQA("Hipotesis Awal", appState.misi1.hipotesis);
+
+      // Misi 2
+      addHeading("Misi 2 - Pelajari Konsep");
+      const matchSummary = APP_CONFIG.misi2Matching.map((m, i) => `${i + 1}. ${appState.misi2.matching[m.id] || "-"}`).join("; ");
+      addQA("Hasil Pasangkan Konsep", matchSummary);
+      const q2Right = APP_CONFIG.misi2Quiz.filter(q => appState.misi2.quizAnswers[q.id] === q.correctIndex).length;
+      addQA("Mini-Kuis Konsep", `Benar ${q2Right} dari ${APP_CONFIG.misi2Quiz.length} soal.`);
+
+      // Misi 3 - Tabel Data Simulasi
+      addHeading("Misi 3 - Lab Maya (Data Simulasi)");
+      addQA("Variabel Percobaan", `Bebas: ${appState.misi3.varBebas} | Terikat: ${appState.misi3.varTerikat} | Kontrol: ${appState.misi3.varKontrol}`);
+      addQA("Catatan Pengamatan", appState.misi3.catatanLab);
+
+      if (typeof doc.autoTable === "function") {
+        ensureSpace(26);
+        doc.autoTable({
+          startY: y,
+          margin: { left: margin, right: margin },
+          head: [["No", "Aktivitas (v)", "Massa", "Tinggi", "Waktu", "Ep (J)", "Ek (J)", "Em/W (J)", "Daya (W)"]],
+          body: appState.misi3.records.map((r, i) => [
+            String(i + 1),
+            `${fmtNum(r.aktivitas, 1)} m/s`,
+            `${r.massa} kg`,
+            `${r.ketinggian} m`,
+            `${r.waktu} s`,
+            `${fmtNum(r.ep, 0)}`,
+            `${fmtNum(r.ek, 0)}`,
+            `${fmtNum(r.em, 0)}`,
+            `${fmtNum(r.daya, 1)}`
+          ]),
+          styles: { fontSize: 8, cellPadding: 2 },
+          headStyles: { fillColor: [2, 132, 199] }
+        });
+        y = doc.lastAutoTable.finalY + 6;
+      }
+
+      // Misi 4 - Grafik & Interpretasi
+      addHeading("Misi 4 - Olah Data & Grafik (Data Simulasi)");
+      const chartCanvas = document.getElementById("dataChartCanvas");
+      if (chartCanvas) {
+        drawDataChart();
+        const imgData = chartCanvas.toDataURL("image/png");
+        const imgW = contentW;
+        const imgH = (320 / 760) * imgW;
+        ensureSpace(imgH + 6);
+        doc.addImage(imgData, "PNG", margin, y, imgW, imgH);
+        y += imgH + 6;
+      }
+      addQA("Interpretasi Pola Data", appState.misi4.interpretasi);
+
+      // Misi 5
+      addHeading("Misi 5 - Rancang Solusi Rekayasa");
+      const alatMap = {
+        bidang_miring: `Bidang Miring (panjang ${appState.misi5.panjangPapan} m)`,
+        katrol_majemuk: `Katrol Majemuk (${appState.misi5.jumlahKatrol} tali)`,
+        tuas: `Pengungkit/Tuas (lengan kuasa ${appState.misi5.lenganKuasa} m)`,
+        katrol_tetap: "Katrol Tetap Tunggal"
+      };
+      addQA("Rancangan Alat & Energi Terbarukan", `Pesawat Sederhana: ${alatMap[appState.misi5.alatDipilih]} | Energi Terbarukan: ${appState.misi5.energiTerbarukan}`);
+      addQA("Alasan Ilmiah Rancangan", appState.misi5.alasanDesain);
+      addQA("Prediksi Hasil Penerapan", appState.misi5.prediksiHasil);
+
+      // Misi 6
+      addHeading("Misi 6 - Simpulan & Refleksi");
+      addQA("Kesimpulan Terhadap Hipotesis", appState.misi6.kesimpulanHipotesis);
+      addQA("Penerapan Kehidupan Sehari-hari", appState.misi6.kaitanHarian);
+      addQA("Refleksi Diri", appState.misi6.refleksi);
+
+      // Misi 7 & Lencana
+      addHeading("Misi 7 & Pencapaian Akhir");
+      const unlockedNames = APP_CONFIG.badges
+        .filter(b => appState.completedStages.includes(b.id))
+        .map(b => b.name)
+        .join(", ");
+      addQA("Skor Evaluasi & Level", `Skor Evaluasi: ${appState.misi7.score}/100 | Total Poin: ${appState.points} | Level: ${getMechanicLevel()}`);
+      addQA("Lencana Terbuka", unlockedNames || "-");
+
+      const safeNama = (appState.identitas.nama || "Siswa").trim().replace(/[^a-zA-Z0-9]+/g, "_");
+      doc.save(`LKPD_Usaha_Energi_Pesawat_Sederhana_${safeNama}.pdf`);
+      playSuccessChime();
+    }
+
+    /* ============================================================================
+       INISIALISASI EVENT GLOBAL
+       ============================================================================ */
+    document.getElementById("btnFontInc").addEventListener("click", () => {
+      appState.fontScale = Math.min(1.25, Number((appState.fontScale + 0.08).toFixed(2)));
+      saveState();
+      updateHeaderUI();
+    });
+
+    document.getElementById("btnFontDec").addEventListener("click", () => {
+      appState.fontScale = Math.max(0.88, Number((appState.fontScale - 0.08).toFixed(2)));
+      saveState();
+      updateHeaderUI();
+    });
+
+    document.getElementById("btnAudioToggle").addEventListener("click", () => {
+      appState.audioEnabled = !appState.audioEnabled;
+      saveState();
+      updateHeaderUI();
+      syncBackgroundMusic();
+      if (appState.audioEnabled) playTone(520, 0.08);
+    });
+
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("btnOpenReset").addEventListener("click", () => {
+      resetModal.classList.add("open");
+    });
+    document.getElementById("btnCancelReset").addEventListener("click", () => {
+      resetModal.classList.remove("open");
+    });
+    document.getElementById("btnConfirmReset").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(APP_CONFIG.storageKey);
+      } catch (e) {}
+      appState = createInitialState();
+      resetModal.classList.remove("open");
+      syncBackgroundMusic();
+      renderStage();
+    });
+
+    // Boot pertama kali
+    renderStage();
+    syncBackgroundMusic();
+  </script>
+</body>
+</html>

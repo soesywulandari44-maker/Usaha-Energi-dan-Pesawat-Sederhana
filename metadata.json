@@ -1,0 +1,6 @@
+{
+  "name": "Lab Maya IPA: Usaha, Energi & Pesawat Sederhana",
+  "description": "Media pembelajaran interaktif berbasis STEM dengan Lab Maya Simulasi Perubahan Energi dan ekspor LKPD PDF untuk SMP Negeri 10 Jember.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
